@@ -49,6 +49,13 @@ test("review query round-trips the past exam view for Back/Forward restore", () 
   assert.equal(serializeReviewQuery({ view: "pastExam", range: 30, quadrants: [], date: null, itemId: null, focus: null }).includes("date="), false);
 });
 
+test("professional view round-trips in navigation without polluting defaults", () => {
+  const query = parseReviewQuery("view=professional");
+  assert.equal(query.view, "professional");
+  assert.equal(serializeReviewQuery(query), "view=professional");
+  assert.equal(parseReviewQuery("").view, "today");
+});
+
 test("quadrant toggles are deterministic and use OR semantics", () => {
   assert.deepEqual(toggleQuadrant([], "blind"), ["blind"]);
   assert.deepEqual(toggleQuadrant(["blind"], "potential"), ["blind", "potential"]);

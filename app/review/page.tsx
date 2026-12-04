@@ -6,6 +6,7 @@ import { InlineMathMarkdown } from "../components/inline-math-markdown";
 import { LazyHistoryContent } from "../components/lazy-history-content";
 import { ProgressOverview } from "../components/review/progress-overview";
 import { ReviewOverview } from "../components/review/review-overview";
+import { ProfessionalExercises, type ProfessionalExerciseInput, type ProfessionalExerciseItem, type ProfessionalPendingItem } from "../components/review/professional-exercises";
 import {
   buildDailyQueue,
   buildTodayProgress,
@@ -15,6 +16,7 @@ import {
 } from "../../lib/review-schedule.mjs";
 import { parseReviewQuery, serializeReviewQuery } from "../../lib/review-navigation.mjs";
 import { loadHistory } from "../../lib/history-loader.mjs";
+import { clearPendingSubmission, pendingSubmission } from "../../lib/professional-submission.mjs";
 
 type ReviewItem = {
   id: string;
@@ -61,7 +63,7 @@ type Progress = {
   cycleStartedAt: string | null;
 };
 
-type Tab = "today" | "progress" | "overview" | "matrix" | "mastered" | "pastExam";
+type Tab = "today" | "progress" | "overview" | "matrix" | "mastered" | "pastExam" | "professional";
 type ReviewQuery = {
   view: Tab;
   range: 7 | 30 | 60;
@@ -149,9 +151,65 @@ export default function RollingReviewPage() {
   const [examDate, setExamDate] = useState("");
   const [examSubject, setExamSubject] = useState("全部");
   const [examQuery, setExamQuery] = useState("");
+  const [professionalItems, setProfessionalItems] = useState<ProfessionalExerciseItem[]>([]);
+  const [professionalPending, setProfessionalPending] = useState<ProfessionalPendingItem[]>([]);
+  const [professionalLoading, setProfessionalLoading] = useState(false);
+  const [professionalError, setProfessionalError] = useState("");
+  const [professionalRefresh, setProfessionalRefresh] = useState(0);
   const tab = query.view as Tab;
   const manualReviewId = query.view === "today" ? query.itemId : null;
   const [today, setToday] = useState(() => shanghaiToday());
+
+  useEffect(() => {
+    if (tab !== "professional") return;
+    const controller = new AbortController();
+    let active = true;
+    let inFlight = false;
+    async function load() {
+      if (inFlight) return;
+      inFlight = true;
+      if (active) setProfessionalLoading(true);
+      try {
+        const response = await fetch("/api/professional-exercises", { signal: controller.signal });
+        if (response.status === 401 || response.status === 403) throw new Error("登录状态已失效或没有访问权限，请重新登录。");
+        if (!response.ok) throw new Error(`专业课题目加载失败（HTTP ${response.status}）。`);
+        const body = await response.json() as { items?: unknown; pending?: unknown };
+        if (!Array.isArray(body.items) || !Array.isArray(body.pending)) throw new Error("专业课题目数据格式错误。" );
+        if (active) {
+          setProfessionalItems(body.items as ProfessionalExerciseItem[]);
+          setProfessionalPending(body.pending as ProfessionalPendingItem[]);
+          setProfessionalError("");
+        }
+      } catch (caught) {
+        if (active && !controller.signal.aborted) setProfessionalError(caught instanceof Error ? caught.message : "专业课题目加载失败。" );
+      } finally {
+        inFlight = false;
+        if (active) setProfessionalLoading(false);
+      }
+    }
+    void load();
+    const timer = window.setInterval(() => { void load(); }, 15_000);
+    return () => { active = false; controller.abort(); window.clearInterval(timer); };
+  }, [tab, professionalRefresh]);
+
+  async function createProfessionalExercise(input: ProfessionalExerciseInput) {
+    let storage: Storage;
+    try { storage = window.sessionStorage; } catch { throw new Error("浏览器存储不可用，题目尚未发送。请检查浏览器设置后重试。"); }
+    const requestId = await pendingSubmission(storage, input);
+    const response = await fetch("/api/professional-exercises", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ ...input, requestId }),
+    });
+    if (response.status === 401 || response.status === 403) throw new Error("登录状态已失效或没有访问权限，请重新登录。");
+    if (!response.ok) {
+      let message = `提交失败（HTTP ${response.status}），可重试。`;
+      try { const body = await response.json() as { error?: unknown }; if (typeof body.error === "string") message = body.error; } catch { /* Keep the HTTP error. */ }
+      throw new Error(message);
+    }
+    if (!clearPendingSubmission(storage, requestId)) setProfessionalError("题目已提交，但浏览器无法清除本次提交标识；请检查浏览器存储。");
+    setProfessionalRefresh((current) => current + 1);
+  }
 
   useEffect(() => {
     let active = true;
@@ -395,6 +453,7 @@ export default function RollingReviewPage() {
         <button className={tab === "matrix" ? "is-active" : ""} onClick={() => navigateTab("matrix")}>四象限总览</button>
         <button className={tab === "mastered" ? "is-active" : ""} onClick={() => navigateTab("mastered")}>已掌握题库 <b>{masteredEntries.length}</b></button>
         <button className={tab === "pastExam" ? "is-active" : ""} onClick={() => navigateTab("pastExam")}>真题 <b>{pastExamTotal}</b></button>
+        <button className={tab === "professional" ? "is-active" : ""} onClick={() => navigateTab("professional")}>专业课计算题</button>
       </nav>
 
       {tab === "today" && (
@@ -555,6 +614,11 @@ export default function RollingReviewPage() {
           </>}
         </section>
       )}
+
+      {tab === "professional" && <>
+        {professionalError && <div className="progress-alert" role="alert">{professionalError} <button type="button" onClick={() => setProfessionalRefresh((current) => current + 1)}>重试</button></div>}
+        <ProfessionalExercises items={professionalItems} pending={professionalPending} onCreate={createProfessionalExercise} loading={professionalLoading} />
+      </>}
 
       <footer><span>复习顺序由考频、掌握度和记忆节点共同决定。</span><span>勾选“已掌握”的题不会自动再次出现。</span></footer>
     </main>
