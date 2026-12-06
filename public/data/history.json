@@ -1,9 +1,190 @@
 {
-  "generatedAt": "2026-12-04T11:15:05.131Z",
+  "generatedAt": "2026-12-06T14:22:00.440Z",
   "source": "06-Resources/学习/考研/考研数学/错题本/原档案",
-  "totalNotes": 583,
-  "totalDays": 111,
+  "totalNotes": 590,
+  "totalDays": 112,
   "days": [
+    {
+      "date": "2026-12-06",
+      "count": 7,
+      "subjectCounts": {
+        "线代": 2,
+        "高数": 5
+      },
+      "topics": [],
+      "takeaways": [],
+      "summary": "7 道错题 · 线代 2 道、高数 5 道",
+      "items": [
+        {
+          "id": "06-Resources/学习/考研/考研数学/错题本/原档案/线代/线代错题-伴随矩阵与方程组解判定四项辨析（同解推秩与列向量基础解系）.md",
+          "date": "2026-12-06",
+          "titleMarkdown": "📝 考研数学错题整理：伴随矩阵与线性方程组解的判定",
+          "title": "📝 考研数学错题整理：伴随矩阵与线性方程组解的判定",
+          "subject": "线代",
+          "chapter": "第二章 矩阵 / 第四章 向量与方程组",
+          "topic": "",
+          "methods": [],
+          "question": "",
+          "keyPoints": [],
+          "pitfalls": [],
+          "answer": "",
+          "content": "\n# 📝 考研数学错题整理：伴随矩阵与线性方程组解的判定\n\n## 📌 【原题呈现】\n\n(10) 设 $A$ 是 $n$ 阶实矩阵，$b$ 为 $n$ 维非零实列向量，$A^{*}$ 是 $A$ 的伴随矩阵，则下列命题中错误的是（ ）\n\nA. 若 $AX=b$ 有唯一解，则 $\\lvert A^{T}A\\rvert\\ne0$\n\nB. 若 $A^{T}X=0$ 的解均是 $b^{T}X=0$ 的解，则 $AX=b$ 有无穷多解\n\nC. 若 $AX=b$ 有无穷多解，则 $b$ 是 $A^{*}X=0$ 的解\n\nD. 设 $A$ 的代数余子式 $A_{11}\\ne0$，若 $b$ 是 $A^{*}X=0$ 的解，则 $AX=b$ 有无穷多解\n\n正确答案：B（B 选项是错误的）\n\n## 🚀 【逐项深度解析（按你的思路优化版）】\n\n### ❌ 命题 B（错误，选 B）\n\n- 题目条件：$A^{T}X=0$ 的解均是 $b^{T}X=0$ 的解。\n- 推理解析：这说明方程 $A^{T}X=0$ 与\n\n$$\n\\begin{pmatrix}A^{T}\\\\b^{T}\\end{pmatrix}X=0\n$$\n\n同解。因此\n\n$$\nr\\left(A^{T}\\right)=r\\begin{pmatrix}A^{T}\\\\b^{T}\\end{pmatrix},\n$$\n\n转置后得 $r(A)=r(A,b)$。\n\n- 结论：根据非齐次线性方程组的判定定理，$r(A)=r(A,b)$ 只能说明 $AX=b$ **有解**。至于有没有无穷多解，取决于 $r(A)<n$ 是否成立（即 $\\lvert A\\rvert$ 是否等于 $0$）。题目没有给这个条件，所以推不出「有无穷多解」。\n\n### ✅ 命题 A（正确）\n\n- 若 $AX=b$ 有唯一解，则 $A$ 可逆，即 $\\lvert A\\rvert\\ne0$。\n- 此时 $\\lvert A^{T}A\\rvert=\\lvert A^{T}\\rvert\\lvert A\\rvert=\\lvert A\\rvert^{2}\\ne0$。\n\n### ✅ 命题 C（正确）\n\n- 若 $AX=b$ 有无穷多解，则 $A$ 必定不满秩，即 $\\lvert A\\rvert=0$。\n- 等式两边左乘 $A^{*}$：$A^{*}AX=A^{*}b$。\n- 因为 $A^{*}A=\\lvert A\\rvert E=O$，所以左边为 $0$。\n- 即 $A^{*}b=0$，也就是说 $b$ 是 $A^{*}X=0$ 的解。\n\n### ✅ 命题 D（正确，用你的神仙逻辑秒杀）\n\n**【核心推导】**\n\n1. 已知 $A_{11}\\ne0$，说明矩阵 $A$ 至少存在一个 $n-1$ 阶非零子式，故 $r\\left(A^{*}\\right)\\ge1$。\n2. 已知 $b$ 是 $A^{*}X=0$ 的解（且 $b\\ne0$），说明 $A^{*}X=0$ 有非零解，故 $A^{*}$ 不满秩。结合伴随矩阵的性质，只能得出 $r\\left(A^{*}\\right)=1$。\n3. 由伴随矩阵的秩定理，$r\\left(A^{*}\\right)=1\\Longrightarrow r(A)=n-1$。\n4. 因为 $r(A)=n-1<n$，所以 $\\lvert A\\rvert=0$。根据伴随矩阵性质 $A^{*}A=\\lvert A\\rvert E=O$。\n5. 把 $A$ 按列分块为 $\\left(\\alpha_{1},\\alpha_{2},\\cdots,\\alpha_{n}\\right)$，则\n\n$$\nA^{*}A=\\left(A^{*}\\alpha_{1},A^{*}\\alpha_{2},\\cdots,A^{*}\\alpha_{n}\\right)=O.\n$$\n\n这说明 $A$ 的每一列都是 $A^{*}X=0$ 的解。\n\n6. 因为 $r(A)=n-1$，所以 $A$ 的列向量中极大线性无关组包含 $n-1$ 个向量。又因为 $A_{11}\\ne0$，这说明后 $n-1$ 列（即 $\\alpha_{2},\\cdots,\\alpha_{n}$）必定线性无关，构成了 $A^{*}X=0$ 的基础解系。\n7. （你的精简核心）：既然 $b$ 也是 $A^{*}X=0$ 的解，而 $\\alpha_{2},\\cdots,\\alpha_{n}$ 是基础解系，那么 $b$ 必然可以被 $\\alpha_{2},\\cdots,\\alpha_{n}$ 线性表示！即存在常数 $C_{2},\\cdots,C_{n}$，使得\n\n$$\nb=C_{2}\\alpha_{2}+C_{3}\\alpha_{3}+\\cdots+C_{n}\\alpha_{n}.\n$$\n\n8. 得出最终结论：上式其实就可以写成矩阵乘法：\n\n$$\nb=\\left(\\alpha_{1},\\alpha_{2},\\cdots,\\alpha_{n}\\right)\n\\begin{pmatrix}\n0\\\\\nC_{2}\\\\\n\\vdots\\\\\nC_{n}\n\\end{pmatrix}\n=A\n\\begin{pmatrix}\n0\\\\\nC_{2}\\\\\n\\vdots\\\\\nC_{n}\n\\end{pmatrix}.\n$$\n\n这说明 $AX=b$ 至少有一个特解 $\\left(0,C_{2},\\cdots,C_{n}\\right)^{T}$。\n\n又因为 $r(A)=n-1<n$，基础解系含 $1$ 个向量，所以 $AX=b$ 必有无穷多解。\n\n## 💡 【复盘与经验总结】\n\n你总结的「直接得出 $A$ 的后 $n-1$ 列为基础解系，就可以得出 $b$ 可以被线性表示」是非常深刻的洞察。\n\n在选择题中，遇到「$b$ 是 $A^{*}X=0$ 的解」，一定要条件反射出两件事：\n\n1. $A^{*}b=0$。\n2. 由 $A^{*}A=O$ 可知，$A$ 的列向量也是 $A^{*}X=0$ 的解。只要确定了 $A$ 的秩为 $n-1$，且 $A_{11}\\ne0$ 保证了后 $n-1$ 列线性无关，那么 $b$ 就一定能被这后 $n-1$ 列表示出来，即 $AX=b$ 有解。\n\n## 🌟 【考场实战口诀】\n\n> 同解推秩找方程，有解无解看满秩；伴随秩一降一阶，列为基础表示 b。\n",
+          "tags": [
+            "考研数学",
+            "线代",
+            "错题",
+            "伴随矩阵",
+            "线性方程组"
+          ],
+          "sourcePath": "06-Resources/学习/考研/考研数学/错题本/原档案/线代/线代错题-伴随矩阵与方程组解判定四项辨析（同解推秩与列向量基础解系）.md",
+          "isPastExam": false
+        },
+        {
+          "id": "06-Resources/学习/考研/考研数学/错题本/原档案/高数/高数错题-极坐标积分与立方和公式约分（对称性减半与正切换元）.md",
+          "date": "2026-12-06",
+          "titleMarkdown": "📝 考研数学错题整理：极坐标积分与立方和公式的妙用",
+          "title": "📝 考研数学错题整理：极坐标积分与立方和公式的妙用",
+          "subject": "高数",
+          "chapter": "重积分",
+          "topic": "",
+          "methods": [],
+          "question": "",
+          "keyPoints": [],
+          "pitfalls": [],
+          "answer": "",
+          "content": "\n# 📝 考研数学错题整理：极坐标积分与立方和公式的妙用\n\n## 📌 【原题呈现】\n\n(20) 设 $D$ 是 $x^{3}+y^{3}=1$ 在第一象限与 $x$ 轴及 $y$ 轴所围的有限部分，计算\n\n$$\nI=\\iint_{D}(x+y)\\,\\mathrm{d}x\\mathrm{d}y\n$$\n\n正确答案：$\\frac{4\\sqrt{3}\\pi}{27}$\n\n## 🚨 【核心痛点与破局思路】\n\n**痛点**：直接算或者换极坐标，积分式都会变成\n\n$$\n\\int\\frac{\\cos\\theta+\\sin\\theta}{\\cos^{3}\\theta+\\sin^{3}\\theta}\\,\\mathrm{d}\\theta\n$$\n\n分母是三次方，分子是一次方，看起来无从下手。\n\n**破局点**：逆用立方和公式。\n\n$$\na^{3}+b^{3}=(a+b)\\left(a^{2}-ab+b^{2}\\right)\n$$\n\n用到这道题的分母上：\n\n$$\n\\cos^{3}\\theta+\\sin^{3}\\theta=(\\cos\\theta+\\sin\\theta)\\left(\\cos^{2}\\theta-\\cos\\theta\\sin\\theta+\\sin^{2}\\theta\\right)\n$$\n\n此时，关键结构出现了：括号里的 $\\cos^{2}\\theta+\\sin^{2}\\theta=1$，所以分母变成了 $(\\cos\\theta+\\sin\\theta)(1-\\cos\\theta\\sin\\theta)$。分子分母的 $(\\cos\\theta+\\sin\\theta)$ 刚好完美约掉！这就是出题人埋下的伏笔。\n\n## 🚀 【解题步骤与逻辑拆解】\n\n### 第一步：利用对称性化简\n\n积分区域 $D$ 关于直线 $y=x$ 对称，被积函数 $x+y$ 在交换 $x,y$ 后不变。所以我们可以只算 $y=x$ 下方的区域 $D_1$，然后乘以 $2$。在 $D_1$ 中，角度 $\\theta\\in\\left[0,\\frac{\\pi}{4}\\right]$。\n\n$$\nI=2\\iint_{D_1}(x+y)\\,\\mathrm{d}x\\mathrm{d}y\n$$\n\n### 第二步：极坐标代换\n\n令 $x=r\\cos\\theta$，$y=r\\sin\\theta$，$\\mathrm{d}x\\mathrm{d}y=r\\,\\mathrm{d}r\\mathrm{d}\\theta$。边界曲线 $x^{3}+y^{3}=1$ 变为：\n\n$$\nr^{3}\\left(\\cos^{3}\\theta+\\sin^{3}\\theta\\right)=1\\Longrightarrow r=\\sqrt[3]{\\frac{1}{\\cos^{3}\\theta+\\sin^{3}\\theta}}\n$$\n\n积分式变为：\n\n$$\nI=2\\int_{0}^{\\frac{\\pi}{4}}\\mathrm{d}\\theta\\int_{0}^{\\left(\\cos^{3}\\theta+\\sin^{3}\\theta\\right)^{-\\frac{1}{3}}}r(\\cos\\theta+\\sin\\theta)\\cdot r\\,\\mathrm{d}r\n$$\n\n（注：这里多出的一个 $r$ 是极坐标的雅可比行列式。）\n\n### 第三步：对 $r$ 积分（关键消元）\n\n内层积分是对 $r$ 积分，把 $\\theta$ 视作常数：\n\n$$\n\\int_{0}^{r_{\\max}}r^{2}(\\cos\\theta+\\sin\\theta)\\,\\mathrm{d}r=\\left[\\frac{1}{3}r^{3}(\\cos\\theta+\\sin\\theta)\\right]_{0}^{r_{\\max}}\n$$\n\n将上限 $r_{\\max}^{3}=\\frac{1}{\\cos^{3}\\theta+\\sin^{3}\\theta}$ 代入：\n\n$$\n=\\frac{1}{3}\\cdot\\frac{1}{\\cos^{3}\\theta+\\sin^{3}\\theta}\\cdot(\\cos\\theta+\\sin\\theta)\n$$\n\n### 第四步：利用立方和公式约分（核心操作）\n\n将上式代入 $I$：\n\n$$\nI=2\\int_{0}^{\\frac{\\pi}{4}}\\frac{1}{3}\\cdot\\frac{\\cos\\theta+\\sin\\theta}{\\cos^{3}\\theta+\\sin^{3}\\theta}\\,\\mathrm{d}\\theta\n$$\n\n展开分母：\n\n$$\n\\cos^{3}\\theta+\\sin^{3}\\theta=(\\cos\\theta+\\sin\\theta)\\left(\\cos^{2}\\theta-\\cos\\theta\\sin\\theta+\\sin^{2}\\theta\\right)=(\\cos\\theta+\\sin\\theta)(1-\\cos\\theta\\sin\\theta)\n$$\n\n约掉分子分母的 $(\\cos\\theta+\\sin\\theta)$：\n\n$$\n\\mathbf{I=\\frac{2}{3}\\int_{0}^{\\frac{\\pi}{4}}\\frac{1}{1-\\cos\\theta\\sin\\theta}\\,\\mathrm{d}\\theta}\n$$\n\n### 第五步：正切换元\n\n对于这种分子分母都是齐次式、且含有 $\\sin\\theta,\\cos\\theta$ 的积分，上下同除以 $\\cos^{2}\\theta$：\n\n$$\nI=\\frac{2}{3}\\int_{0}^{\\frac{\\pi}{4}}\\frac{\\frac{1}{\\cos^{2}\\theta}}{\\frac{1}{\\cos^{2}\\theta}-\\frac{\\sin\\theta}{\\cos\\theta}}\\,\\mathrm{d}\\theta=\\frac{2}{3}\\int_{0}^{\\frac{\\pi}{4}}\\frac{\\sec^{2}\\theta}{\\sec^{2}\\theta-\\tan\\theta}\\,\\mathrm{d}\\theta\n$$\n\n利用 $\\sec^{2}\\theta=1+\\tan^{2}\\theta$ 和 $\\mathrm{d}(\\tan\\theta)=\\sec^{2}\\theta\\,\\mathrm{d}\\theta$：\n\n$$\nI=\\frac{2}{3}\\int_{0}^{\\frac{\\pi}{4}}\\frac{\\mathrm{d}(\\tan\\theta)}{1+\\tan^{2}\\theta-\\tan\\theta}\n$$\n\n令 $t=\\tan\\theta$，当 $\\theta=0$ 时 $t=0$；当 $\\theta=\\frac{\\pi}{4}$ 时 $t=1$。\n\n$$\nI=\\frac{2}{3}\\int_{0}^{1}\\frac{\\mathrm{d}t}{t^{2}-t+1}\n$$\n\n### 第六步：配方求定积分\n\n对分母配方：$t^{2}-t+1=\\left(t-\\frac{1}{2}\\right)^{2}+\\frac{3}{4}$。套用标准积分公式\n\n$$\n\\int\\frac{\\mathrm{d}x}{x^{2}+a^{2}}=\\frac{1}{a}\\arctan\\frac{x}{a}\n$$\n\n此时 $a=\\frac{\\sqrt{3}}{2}$：\n\n$$\nI=\\frac{2}{3}\\left[\\frac{2}{\\sqrt{3}}\\arctan\\frac{2t-1}{\\sqrt{3}}\\right]_{0}^{1}\n$$\n\n代入上下限 $1$ 和 $0$：\n\n- 上限 $t=1$：$\\arctan\\frac{1}{\\sqrt{3}}=\\frac{\\pi}{6}$\n- 下限 $t=0$：$\\arctan\\left(-\\frac{1}{\\sqrt{3}}\\right)=-\\frac{\\pi}{6}$\n\n$$\nI=\\frac{4}{3\\sqrt{3}}\\left(\\frac{\\pi}{6}-\\left(-\\frac{\\pi}{6}\\right)\\right)=\\frac{4}{3\\sqrt{3}}\\cdot\\frac{\\pi}{3}=\\mathbf{\\frac{4\\sqrt{3}\\pi}{27}}\n$$\n\n## ⚠️ 【避坑指南与复盘】\n\n1. 对称性防漏乘 $2$：这道题如果不用对称性直接算，角度是从 $0$ 到 $\\frac{\\pi}{2}$，直接算也行。但用了对称性区域减半到 $\\left[0,\\frac{\\pi}{4}\\right]$，千万别忘了外面乘个 $2$。\n\n2. 分母有理化：在最后一步算 $\\frac{4}{3\\sqrt{3}}\\cdot\\frac{\\pi}{3}$ 时，答案通常要求分母有理化，即上下同乘 $\\sqrt{3}$，变成 $\\frac{4\\sqrt{3}\\pi}{27}$。\n\n3. 联想记忆：$\\int_{0}^{\\frac{\\pi}{2}}\\frac{1}{\\sin x+\\cos x}\\,\\mathrm{d}x$ 这类题也用到了 $\\sin x+\\cos x=\\sqrt{2}\\sin\\left(x+\\frac{\\pi}{4}\\right)$ 的变形。而本题是用立方和，它们都属于「三角代数化」的经典套路。看到高次幂相加，第一反应想因式分解。\n\n## 🌟 【考场实战口诀】\n\n> 极坐标求二重积分，区域对称先减半；三次方项凑立方和，分子约掉笑嘻嘻；留下正余弦分式，上下同除余弦方；换成正切再配方，反正切函数定乾坤。\n",
+          "tags": [
+            "考研数学",
+            "高数",
+            "错题",
+            "二重积分",
+            "极坐标"
+          ],
+          "sourcePath": "06-Resources/学习/考研/考研数学/错题本/原档案/高数/高数错题-极坐标积分与立方和公式约分（对称性减半与正切换元）.md",
+          "isPastExam": false
+        },
+        {
+          "id": "06-Resources/学习/考研/考研数学/错题本/原档案/线代/线代错题-矩阵方程A加B等于AB与同解方程组判定（左乘可逆阵与反例排除）.md",
+          "date": "2026-12-06",
+          "titleMarkdown": "📝 考研数学错题整理：矩阵方程与同解方程组的判定",
+          "title": "📝 考研数学错题整理：矩阵方程与同解方程组的判定",
+          "subject": "线代",
+          "chapter": "第二章 矩阵 / 第四章 向量与方程组",
+          "topic": "",
+          "methods": [],
+          "question": "",
+          "keyPoints": [],
+          "pitfalls": [],
+          "answer": "",
+          "content": "\n# 📝 考研数学错题整理：矩阵方程与同解方程组的判定\n\n## 📌 【原题呈现】\n\n(8) 设 $n\\,(n\\ge2)$ 阶矩阵 $A,B$ 满足 $A+B=AB$，则与 $AX=0$ 同解的方程组是（ ）\n\nA. $BX=0$\n\nB. $BAX=0$\n\nC. $(A+B)X=0$\n\nD. $(A-B)X=0$\n\n正确答案：A\n\n## 🚀 【解法一：标准代数推导（核心逻辑）】\n\n**【核心思路】**：利用等式 $A+B=AB$ 提取公因式，寻找 $A$ 与 $B$ 之间的等价关系。\n\n### 第一步：恒等变形，提取可逆矩阵\n\n由 $A+B=AB$，移项得：\n\n$$\nAB-A-B=O\n$$\n\n在等式两边同时加上单位矩阵 $E$（这是凑因式分解的固定套路）：\n\n$$\nAB-A-B+E=E\\Longrightarrow \\mathbf{(A-E)(B-E)=E}\n$$\n\n根据矩阵可逆的定义，既然两个矩阵的乘积等于单位阵 $E$，那么 $A-E$ 与 $B-E$ 互为逆矩阵，它们必然都是可逆矩阵。\n\n### 第二步：将 $B$ 用 $A$ 表示\n\n在 $(A-E)(B-E)=E$ 两边左乘 $(A-E)^{-1}$：\n\n$$\nB-E=(A-E)^{-1}\\Longrightarrow B=(A-E)^{-1}+E\n$$\n\n为了提取公因式 $A$，我们对右边进行巧妙变形：\n\n$$\nB=(A-E)^{-1}+(A-E)^{-1}(A-E)=(A-E)^{-1}\\left[E+(A-E)\\right]=\\mathbf{(A-E)^{-1}A}\n$$\n\n令 $P=(A-E)^{-1}$，显然 $P$ 是可逆矩阵。所以：$B=PA$。\n\n### 第三步：证明解空间相同\n\n- 若 $X$ 是 $AX=0$ 的解：则 $AX=0$。两边左乘 $P$，得 $PAX=P\\cdot 0\\Longrightarrow BX=0$。所以 $X$ 也是 $BX=0$ 的解。\n- 若 $X$ 是 $BX=0$ 的解：则 $BX=0$，即 $PAX=0$。两边左乘 $P^{-1}$，得 $P^{-1}PAX=P^{-1}\\cdot 0\\Longrightarrow AX=0$。所以 $X$ 也是 $AX=0$ 的解。\n\n结论：$AX=0$ 与 $BX=0$ 同解。选 A。\n\n（补充理解：$B=PA$，且 $P$ 可逆，意味着对 $A$ 进行初等行变换即可得到 $B$。初等行变换不改变方程组的解，所以 $AX=0$ 和 $BX=0$ 同解。）\n\n## 🔥 【解法二：考场秒杀（反例排除法）】\n\n在考场上，如果你一时想不到提取公因式的套路，可以直接构造反例秒杀 B、C、D。\n\n### 构造反例 1：秒杀 B 和 C\n\n令\n\n$$\nA=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix},\n$$\n\n由于 $A^{2}=O$。\n\n由 $A+B=AB$，可以推导出\n\n$$\nB=\\begin{pmatrix}0&-1\\\\0&0\\end{pmatrix}.\n$$\n\n- 此时 $AX=0$ 化为 $-x_{2}=0$，解为\n\n$$\nX=\\begin{pmatrix}x_{1}\\\\0\\end{pmatrix},\n$$\n\n（一维空间）。\n\n- 而 $BA=O$，所以 $BAX=0$ 变成了 $OX=0$，解为整个二维空间（任意 $x_{1},x_{2}$）。两者不同解，排除 B。\n- 同时 $A+B=O$，所以 $(A+B)X=0$ 变成了 $OX=0$，解也是整个二维空间。两者不同解，排除 C。\n\n### 构造反例 2：秒杀 D\n\n令\n\n$$\nA=B=\\begin{pmatrix}2&2\\\\0&0\\end{pmatrix}.\n$$\n\n- 显然\n\n$$\nA+B=\\begin{pmatrix}4&4\\\\0&0\\end{pmatrix},\\qquad AB=\\begin{pmatrix}4&4\\\\0&0\\end{pmatrix},\n$$\n\n满足 $A+B=AB$。\n\n- 此时 $AX=0$ 化为 $x_{1}+x_{2}=0$，解为\n\n$$\nX=k\\begin{pmatrix}-1\\\\1\\end{pmatrix}.\n$$\n\n- 而 $A-B=O$，所以 $(A-B)X=0$ 变成了 $OX=0$，解为任意向量。两者不同解，排除 D。\n\n排除 B、C、D，直接选 A。\n\n## ⚠️ 【避坑指南与复盘】\n\n1. 遇到 $A+B=AB$ 怎么办？\n\n标准固定操作：移项加 $E$，凑成 $(A-E)(B-E)=E$。这是考研线性代数极其经典的变形，一旦化成乘积为 $E$ 的形式，就能一眼看出可逆性和矩阵关系。\n\n2. 不要被答案的「秩」绕晕：标准答案用了 $r(A)=r(B)$ 和 $r(A,B)=r(A)$ 来说明同解。这虽然在理论上是对的（因为行变换不改变行空间），但理解起来不如直接写成 $B=PA$（$P$ 可逆）来得直观。$PAX=0$ 和 $AX=0$ 显然是同解的。\n\n3. 注意矩阵乘法的不可交换性：$B=PA$ 是左乘，说明 $B$ 的行向量与 $A$ 的行向量等价，所以 $BX=0$ 和 $AX=0$ 同解。千万不要写成 $B=AQ$，如果写在右边，那只能说明列空间相同，解空间就不同了。\n\n## 🌟 【考场实战口诀】\n\n> 方程带加变乘积，移项加 $E$ 凑逆阵；左乘右乘分清楚，同解全看可逆阵。\n",
+          "tags": [
+            "考研数学",
+            "线代",
+            "错题",
+            "矩阵方程",
+            "同解方程组"
+          ],
+          "sourcePath": "06-Resources/学习/考研/考研数学/错题本/原档案/线代/线代错题-矩阵方程A加B等于AB与同解方程组判定（左乘可逆阵与反例排除）.md",
+          "isPastExam": false
+        },
+        {
+          "id": "06-Resources/学习/考研/考研数学/错题本/原档案/高数/高数错题-拉格朗日乘数法反求参数ab（齐次构造定乘数与行列式验算）.md",
+          "date": "2026-12-06",
+          "titleMarkdown": "📝 考研数学错题整理：拉格朗日乘数法反求参数",
+          "title": "📝 考研数学错题整理：拉格朗日乘数法反求参数",
+          "subject": "高数",
+          "chapter": "多元函数微分学",
+          "topic": "",
+          "methods": [],
+          "question": "",
+          "keyPoints": [],
+          "pitfalls": [],
+          "answer": "",
+          "content": "\n# 📝 考研数学错题整理：拉格朗日乘数法反求参数\n\n## 📌 【原题呈现】\n\n(17)（本题满分 $10$ 分）在点 $\\left(\\frac{\\sqrt{2}}{2},-\\frac{\\sqrt{2}}{2}\\right)$ 处，已知函数 $f(x,y)=3x^{2}+2xy+3y^{2}$ 在条件 $\\frac{x^{2}}{a^{2}}+\\frac{y^{2}}{b^{2}}=1\\ (a>0,b>0)$ 下取得最小值，求 $a,b$ 的值。\n\n正确答案：$a=1$，$b=1$\n\n## 💡 【考点提炼】\n\n1. 拉格朗日乘数法：构造 $L=f(x,y)+\\lambda\\cdot(\\text{约束条件})$。\n2. 极值点必满足偏导为 $0$：$L'_x=0$，$L'_y=0$。\n3. 齐次多项式的巧妙构造（核心难点）：面对含有 $x,y,\\lambda,a,b$ 的复杂方程组，如何利用已知条件快速求出 $\\lambda$。\n\n## 🚀 【解题步骤与逻辑拆解】\n\n### 第一步：构造拉格朗日函数\n\n设\n\n$$\nL(x,y,\\lambda)=3x^{2}+2xy+3y^{2}+\\lambda\\left(1-\\frac{x^{2}}{a^{2}}-\\frac{y^{2}}{b^{2}}\\right).\n$$\n\n分别对 $x,y$ 求偏导并令其为 $0$：\n\n$$\n\\begin{cases}\nL'_x=6x+2y-\\frac{2\\lambda}{a^{2}}x=2\\left[\\left(3-\\frac{\\lambda}{a^{2}}\\right)x+y\\right]=0\\\\[4pt]\nL'_y=2x+6y-\\frac{2\\lambda}{b^{2}}y=2\\left[x+\\left(3-\\frac{\\lambda}{b^{2}}\\right)y\\right]=0\n\\end{cases}\n$$\n\n上面两式依次记为式 $(1)$、式 $(2)$。\n\n（注：约束条件 $L'_\\lambda=0$ 其实就是原椭圆方程，不用再重复写。）\n\n### 第二步：神仙操作，求 $\\lambda$ 的值（核心破局点）\n\n为什么解析要把式 $(1)$ 乘以 $\\frac{x}{2}$，式 $(2)$ 乘以 $\\frac{y}{2}$ 然后相加？因为这叫「齐次多项式构造法」。我们想凑出原函数 $f(x,y)=3x^{2}+2xy+3y^{2}$ 和约束条件 $\\frac{x^{2}}{a^{2}}+\\frac{y^{2}}{b^{2}}$。\n\n- 将式 $(1)$ 化简并乘以 $x$：\n\n$$\n3x^{2}+xy-\\frac{\\lambda}{a^{2}}x^{2}=0\n$$\n\n- 将式 $(2)$ 化简并乘以 $y$：\n\n$$\nxy+3y^{2}-\\frac{\\lambda}{b^{2}}y^{2}=0\n$$\n\n- 两式相加：\n\n$$\n3x^{2}+2xy+3y^{2}-\\lambda\\left(\\frac{x^{2}}{a^{2}}+\\frac{y^{2}}{b^{2}}\\right)=0\n$$\n\n因为点在椭圆上，满足 $\\frac{x^{2}}{a^{2}}+\\frac{y^{2}}{b^{2}}=1$。代入得：\n\n$$\n\\mathbf{\\lambda=3x^{2}+2xy+3y^{2}}\n$$\n\n（这就是拉格朗日乘数的几何意义：$\\lambda$ 实际上等于目标函数在极值点处的值。）\n\n将已知点 $x=\\frac{\\sqrt{2}}{2}$，$y=-\\frac{\\sqrt{2}}{2}$ 代入：\n\n$$\n\\lambda=3\\left(\\frac{1}{2}\\right)+2\\left(-\\frac{1}{2}\\right)+3\\left(\\frac{1}{2}\\right)=\\frac{3}{2}-1+\\frac{3}{2}=\\mathbf{2}\n$$\n\n### 第三步：代入 $\\lambda$ 求解 $a,b$\n\n将 $\\lambda=2$ 以及 $x,y$ 的值代回式 $(1)$、式 $(2)$：\n\n$$\n\\begin{cases}\n\\left(3-\\frac{2}{a^{2}}\\right)\\frac{\\sqrt{2}}{2}-\\frac{\\sqrt{2}}{2}=0\\\\[4pt]\n\\frac{\\sqrt{2}}{2}+\\left(3-\\frac{2}{b^{2}}\\right)\\left(-\\frac{\\sqrt{2}}{2}\\right)=0\n\\end{cases}\n$$\n\n两边同时约去非零常数 $\\frac{\\sqrt{2}}{2}$：\n\n- 由式 $(1)$ 得：$3-\\frac{2}{a^{2}}-1=0\\Longrightarrow\\frac{2}{a^{2}}=2\\Longrightarrow\\mathbf{a^{2}=1}$。\n- 由式 $(2)$ 得：$1-\\left(3-\\frac{2}{b^{2}}\\right)=0\\Longrightarrow-2+\\frac{2}{b^{2}}=0\\Longrightarrow\\mathbf{b^{2}=1}$。\n\n因为 $a>0$，$b>0$，所以 $a=1$，$b=1$。\n\n## 🔥 【高阶拓展：线性代数视角的降维打击】\n\n对于式 $(1)$ 和式 $(2)$，整理成关于 $x,y$ 的线性方程组：\n\n$$\n\\begin{cases}\n\\left(3-\\frac{\\lambda}{a^{2}}\\right)x+y=0\\\\[4pt]\nx+\\left(3-\\frac{\\lambda}{b^{2}}\\right)y=0\n\\end{cases}\n$$\n\n因为极值点 $(x,y)\\ne(0,0)$，所以这个齐次线性方程组必须有非零解。根据克莱姆法则，其系数矩阵的行列式必须为 $0$：\n\n$$\n\\begin{vmatrix}\n3-\\frac{\\lambda}{a^{2}}&1\\\\\n1&3-\\frac{\\lambda}{b^{2}}\n\\end{vmatrix}=0\\Longrightarrow\\left(3-\\frac{\\lambda}{a^{2}}\\right)\\left(3-\\frac{\\lambda}{b^{2}}\\right)-1=0\n$$\n\n将 $\\lambda=2$，$a=1$，$b=1$ 代入验证：$(3-2)(3-2)-1=0$，完美符合。这个视角可以作为检验答案的绝佳工具。\n\n## ⚠️ 【避坑指南与复盘】\n\n1. 不要死磕方程组：遇到 $L'_x=0$，$L'_y=0$ 这种带 $x,y,\\lambda,a,b$ 的式子，绝对不要试图去解出 $x=\\cdots$，$y=\\cdots$，那是算不出来的。必须利用已知条件（如 $\\frac{x^{2}}{a^{2}}+\\frac{y^{2}}{b^{2}}=1$ 或已知点的坐标）来整体消元。\n\n2. 为什么乘 $x$ 和 $y$：记住这个套路，只要目标函数 $f(x,y)$ 和约束条件 $g(x,y)$ 都是 $x,y$ 的二次齐次式，那么极值点处的拉格朗日乘数 $\\lambda$ 必定等于该点处目标函数的值。\n\n3. 求出的 $\\lambda$ 的含义：$\\lambda$ 并不只是个无名参数，它代表了当约束条件发生微小改变时，目标函数极值的灵敏度，或者就是极值本身。\n\n## 🌟 【考场实战总结口诀】\n\n> 拉格朗日求参数，偏导为零列方程；左右同乘凑原式，乘 $x$ 乘 $y$ 显神通；齐次行列式为零，反代求出 $a$ 和 $b$。\n",
+          "tags": [
+            "考研数学",
+            "高数",
+            "错题",
+            "多元函数微分",
+            "条件极值"
+          ],
+          "sourcePath": "06-Resources/学习/考研/考研数学/错题本/原档案/高数/高数错题-拉格朗日乘数法反求参数ab（齐次构造定乘数与行列式验算）.md",
+          "isPastExam": false
+        },
+        {
+          "id": "06-Resources/学习/考研/考研数学/错题本/原档案/高数/高数错题-全微分逆推原函数与隐函数极值（驻点消项与二次判别）.md",
+          "date": "2026-12-06",
+          "titleMarkdown": "📝 考研数学错题整理：全微分求原函数与隐函数极值",
+          "title": "📝 考研数学错题整理：全微分求原函数与隐函数极值",
+          "subject": "高数",
+          "chapter": "多元函数微分学",
+          "topic": "",
+          "methods": [],
+          "question": "",
+          "keyPoints": [],
+          "pitfalls": [],
+          "answer": "",
+          "content": "\n# 📝 考研数学错题整理：全微分求原函数与隐函数极值\n\n## 📌 【原题呈现】\n\n设 $\\mathrm{d}f(x,y,z)=(2x-2y)\\mathrm{d}x+(4y-2x-2z)\\mathrm{d}y+(6z-2y)\\mathrm{d}z$，且 $f(1,1,1)=0$。若函数 $z=z(x,y)$ 由方程 $f(x,y,z)=0$ 确定，求所有满足题意的 $z(x,y)$ 的极值。\n\n## 🚀 【第一步：由全微分逆推原函数 $f(x,y,z)$】\n\n**【核心思路】**：利用偏导数进行「偏积分」，每次积分加上关于其他变量的未知函数。\n\n1. 对 $x$ 积分：\n\n已知 $\\frac{\\partial f}{\\partial x}=2x-2y$。\n\n$$\nf(x,y,z)=\\int (2x-2y)\\,\\mathrm{d}x=x^{2}-2xy+g(y,z)\n$$\n\n2. 对 $y$ 积分求 $g(y,z)$：\n\n将上式对 $y$ 求偏导：$\\frac{\\partial f}{\\partial y}=-2x+\\frac{\\partial g}{\\partial y}$。\n\n对比已知条件 $\\frac{\\partial f}{\\partial y}=4y-2x-2z$，得：\n\n$$\n-2x+\\frac{\\partial g}{\\partial y}=4y-2x-2z\\Longrightarrow \\frac{\\partial g}{\\partial y}=4y-2z\n$$\n\n对 $y$ 积分：\n\n$$\ng(y,z)=2y^{2}-2yz+h(z)\n$$\n\n代回得：$f(x,y,z)=x^{2}-2xy+2y^{2}-2yz+h(z)$。\n\n3. 对 $z$ 积分求 $h(z)$：\n\n将上式对 $z$ 求偏导：$\\frac{\\partial f}{\\partial z}=-2y+h'(z)$。\n\n对比已知条件 $\\frac{\\partial f}{\\partial z}=6z-2y$，得：\n\n$$\n-2y+h'(z)=6z-2y\\Longrightarrow h'(z)=6z\n$$\n\n对 $z$ 积分：$h(z)=3z^{2}+C$。\n\n4. 代入初始条件求 $C$：\n\n得 $f(x,y,z)=x^{2}-2xy+2y^{2}-2yz+3z^{2}+C$。\n\n由 $f(1,1,1)=0$，得\n\n$$\n1-2+2-2+3+C=0\\Longrightarrow 2+C=0\\Longrightarrow C=-2\n$$\n\n所以：$f(x,y,z)=x^{2}-2xy+2y^{2}-2yz+3z^{2}-2$。\n\n## 🚀 【第二步：隐函数求导找驻点】\n\n**【核心思路】**：利用隐函数求导公式 $z_x=-\\frac{F_x}{F_z}$，$z_y=-\\frac{F_y}{F_z}$。\n\n1. 求一阶偏导：\n\n令 $F(x,y,z)=f(x,y,z)$。\n\n$$\n\\frac{\\partial z}{\\partial x}=-\\frac{F_x}{F_z}=-\\frac{2x-2y}{6z-2y}=\\mathbf{\\frac{y-x}{3z-y}}\n$$\n\n$$\n\\frac{\\partial z}{\\partial y}=-\\frac{F_y}{F_z}=-\\frac{4y-2x-2z}{6z-2y}=\\mathbf{\\frac{x+z-2y}{3z-y}}\n$$\n\n2. 令偏导为 $0$，求驻点：\n\n$$\n\\begin{cases}\ny-x=0\\Longrightarrow x=y\\\\\nx+z-2y=0\n\\end{cases}\n$$\n\n将 $x=y$ 代入第二式，得 $y+z-2y=0\\Longrightarrow z=y$。\n\n所以 $x=y=z$。\n\n将此代入原方程 $F(x,y,z)=0$：\n\n$$\nx^{2}-2x^{2}+2x^{2}-2x^{2}+3x^{2}-2=0\\Longrightarrow 2x^{2}=2\\Longrightarrow x=\\pm 1\n$$\n\n得到两个驻点：$(1,1,1)$ 和 $(-1,-1,-1)$。（⚠️ 你的草稿上第二个点写成了 $(-1,1,-1)$，这是笔误，因为 $x=y=z$。）\n\n## 🚀 【第三步：求二阶偏导并判断极值（你的神仙技巧）】\n\n**【你的神仙思路】**：计算二阶偏导时，分母可以留着最后代，分子中如果出现 $(y-x)$，在驻点处直接为 $0$，可以省去大量求导。\n\n为了求 $A,B,C$，我们直接在 $z_x,z_y$ 的基础上求偏导。\n\n1. 求 $A=\\frac{\\partial^{2}z}{\\partial x^{2}}$：\n\n$$\nA=\\frac{\\partial}{\\partial x}\\left(\\frac{y-x}{3z-y}\\right)=\\frac{(-1)(3z-y)-(y-x)\\cdot(3z_x)}{(3z-y)^{2}}\n$$\n\n在驻点 $(1,1,1)$ 处，$(y-x)=0$，且 $z_x=0$，代入：\n\n$$\nA=\\frac{(-1)(3-1)-0}{(3-1)^{2}}=\\frac{-2}{4}=\\mathbf{-\\frac{1}{2}}\n$$\n\n在驻点 $(-1,-1,-1)$ 处，$(y-x)=0$，且 $z_x=0$，代入：\n\n$$\nA=\\frac{(-1)\\left(-3-(-1)\\right)-0}{\\left(-3-(-1)\\right)^{2}}=\\frac{(-1)(-2)}{4}=\\mathbf{\\frac{1}{2}}\n$$\n\n2. 求 $B=\\frac{\\partial^{2}z}{\\partial x\\partial y}$：\n\n$$\nB=\\frac{\\partial}{\\partial y}\\left(\\frac{y-x}{3z-y}\\right)=\\frac{1\\cdot(3z-y)-(y-x)\\cdot(3z_y-1)}{(3z-y)^{2}}\n$$\n\n在驻点 $(1,1,1)$ 处，$(y-x)=0$，代入：\n\n$$\nB=\\frac{3(1)-1-0}{(3-1)^{2}}=\\frac{2}{4}=\\mathbf{\\frac{1}{2}}\n$$\n\n在驻点 $(-1,-1,-1)$ 处，$(y-x)=0$，代入：\n\n$$\nB=\\frac{3(-1)-(-1)}{(-2)^{2}}=\\frac{-2}{4}=\\mathbf{-\\frac{1}{2}}\n$$\n\n3. 求 $C=\\frac{\\partial^{2}z}{\\partial y^{2}}$：\n\n$$\nC=\\frac{\\partial}{\\partial y}\\left(\\frac{x+z-2y}{3z-y}\\right)=\\frac{(z_y-2)(3z-y)-(x+z-2y)(3z_y-1)}{(3z-y)^{2}}\n$$\n\n在驻点 $(1,1,1)$ 处，$(x+z-2y)=1+1-2=0$，代入：\n\n$$\nC=\\frac{(0-2)(3-1)-0}{(2)^{2}}=\\frac{-4}{4}=\\mathbf{-1}\n$$\n\n在驻点 $(-1,-1,-1)$ 处，$(x+z-2y)=-1-1+2=0$，代入：\n\n$$\nC=\\frac{(0-2)\\left(-3-(-1)\\right)}{4}=\\frac{(-2)(-2)}{4}=\\mathbf{1}\n$$\n\n4. 判别极值：\n\n对于点 $(1,1,1)$：\n\n$$\nAC-B^{2}=\\left(-\\frac{1}{2}\\right)(-1)-\\left(\\frac{1}{2}\\right)^{2}=\\frac{1}{2}-\\frac{1}{4}=\\frac{1}{4}>0\n$$\n\n因为 $A=-\\frac{1}{2}<0$，所以 $z(1,1,1)=1$ 为极大值。\n\n对于点 $(-1,-1,-1)$：\n\n$$\nAC-B^{2}=\\left(\\frac{1}{2}\\right)(1)-\\left(-\\frac{1}{2}\\right)^{2}=\\frac{1}{2}-\\frac{1}{4}=\\frac{1}{4}>0\n$$\n\n因为 $A=\\frac{1}{2}>0$，所以 $z(-1,-1,-1)=-1$ 为极小值。\n\n## ⚠️ 【避坑指南与复盘】\n\n1. 草稿纠错：你的第二驻点坐标写成了 $(-1,1,-1)$。因为推导出 $x=y=z$，所以三个坐标必须同号，正确应为 $(-1,-1,-1)$。填空题里写错一个数字就全没分了。\n2. 二阶偏导的「偷懒」技巧：你草稿里手写的二阶导数公式极其巧妙，利用驻点性质 $(y-x)=0$ 和 $(x+z-2y)=0$，直接把分子后面那一长串含有 $z_x,z_y$ 的项给「秒杀」了。这比死算偏导公式快了不止三倍！\n3. 分式求导法则：如果你硬算 $A=\\frac{\\partial}{\\partial x}\\left(\\frac{y-x}{3z-y}\\right)$，一定要记住商的求导公式 $\\left(\\frac{u}{v}\\right)'=\\frac{u'v-uv'}{v^{2}}$，并且千万别漏了分母 $3z-y$ 对 $x$ 求导时会产生 $3z_x$。\n\n## 🌟 【考场实战总结口诀】\n\n> 全微分逆推原函数，偏积加含他项常数；隐函数求导找驻点，代入原式定坐标；二阶偏导凑公式，驻点为零消繁项；判别式定极值，正极小来极大负。\n",
+          "tags": [
+            "考研数学",
+            "高数",
+            "错题",
+            "多元函数微分",
+            "隐函数极值"
+          ],
+          "sourcePath": "06-Resources/学习/考研/考研数学/错题本/原档案/高数/高数错题-全微分逆推原函数与隐函数极值（驻点消项与二次判别）.md",
+          "isPastExam": false
+        },
+        {
+          "id": "06-Resources/学习/考研/考研数学/错题本/原档案/高数/高数错题-一阶线性方程在负无穷下限的有界周期解（通解定常数与特值秒选）.md",
+          "date": "2026-12-06",
+          "titleMarkdown": "📝 考研数学错题整理：微分方程通解与周期有界解的判定",
+          "title": "📝 考研数学错题整理：微分方程通解与周期有界解的判定",
+          "subject": "高数",
+          "chapter": "第15讲 微分方程",
+          "topic": "",
+          "methods": [],
+          "question": "",
+          "keyPoints": [],
+          "pitfalls": [],
+          "answer": "",
+          "content": "\n# 📝 考研数学错题整理：微分方程通解与周期有界解的判定\n\n## 📌 原题呈现\n\n设 $f(x)$ 在 $(-\\infty,+\\infty)$ 内是以 $T$ 为周期的连续有界函数，且 $\\int_{-\\infty}^{0}\\mathrm{e}^{x}f(x)\\,\\mathrm{d}x$ 收敛，则微分方程 $y'+y=f(x)$ 在 $(-\\infty,+\\infty)$ 内有界且以 $T$ 为周期的解为（ ）\n\nA. $y=\\mathrm{e}^{-x}\\int_{-\\infty}^{x}\\mathrm{e}^{t}f(t)\\,\\mathrm{d}t$\n\nB. $y=\\mathrm{e}^{-x}\\int_{-\\infty}^{x}\\mathrm{e}^{t}f(t)\\,\\mathrm{d}t+\\mathrm{e}^{-x}$\n\nC. $y=\\mathrm{e}^{-x}\\int_{-\\infty}^{x}\\mathrm{e}^{t}f(t)\\,\\mathrm{d}t-\\mathrm{e}^{-x}$\n\nD. $y=\\int_{-\\infty}^{x}\\mathrm{e}^{t}f(t)\\,\\mathrm{d}t$\n\n正确答案：A\n\n## 🚨 核心痛点与误区提示\n\n1. 为什么不能选含有 $\\mathrm{e}^{-x}$ 的 B 或 C？\n\n因为 $\\mathrm{e}^{-x}$ 当 $x\\to-\\infty$ 时趋于无穷大，如果保留它，解就不满足题目要求的「有界性」。\n\n2. 关于你的「法二」（特值法，不严谨）：\n\n你令 $f(x)=1$（满足连续、有界、周期为 $T$、且积分收敛）。\n\n代入方程得 $y'+y=1$，通解为\n\n$$\ny=1+C\\mathrm{e}^{-x}.\n$$\n\n要满足周期性和有界性，必须 $C=0$，所以 $y=1$。\n\n此时，你会发现只有选项 A 等于\n\n$$\n\\mathrm{e}^{-x}\\int_{-\\infty}^{x}\\mathrm{e}^{t}\\,\\mathrm{d}t=\\mathrm{e}^{-x}\\cdot\\mathrm{e}^{x}=1,\n$$\n\nB、C、D 都不等于 $1$。\n\n（评价：在考场上，这种特值法「秒杀」单选题是无敌的，但在严谨的大题证明中，这只能作为找思路的辅助，不能代替严格推导。）\n\n## 🚀 严格证明过程（你的「法一」修正版）\n\n### 第一步：写出微分方程的通解\n\n一阶线性微分方程 $y'+y=f(x)$ 的通解公式为\n\n$$\ny(x)=\\mathrm{e}^{-x}\\left(\\int \\mathrm{e}^{x}f(x)\\,\\mathrm{d}x+C\\right).\n$$\n\n为了表示 $(-\\infty,+\\infty)$ 上的解，结合题目条件 $\\int_{-\\infty}^{0}\\mathrm{e}^{x}f(x)\\,\\mathrm{d}x$ 收敛，我们取积分下限为 $-\\infty$：\n\n$$\ny(x)=\\mathrm{e}^{-x}\\left(\\int_{-\\infty}^{x}\\mathrm{e}^{t}f(t)\\,\\mathrm{d}t+C\\right).\n$$\n\n### 第二步：利用「以 $T$ 为周期」求常数 $C$\n\n题目已知 $y(x)$ 是以 $T$ 为周期的函数，即 $y(x+T)=y(x)$。\n\n我们来算一下 $y(x+T)$：\n\n$$\ny(x+T)=\\mathrm{e}^{-(x+T)}\\left(\\int_{-\\infty}^{x+T}\\mathrm{e}^{t}f(t)\\,\\mathrm{d}t+C\\right).\n$$\n\n令积分中的 $t=u+T$（换元），则 $\\mathrm{d}t=\\mathrm{d}u$，当 $t$ 从 $-\\infty$ 到 $x+T$ 时，$u$ 从 $-\\infty$ 到 $x$：\n\n$$\n\\int_{-\\infty}^{x+T}\\mathrm{e}^{t}f(t)\\,\\mathrm{d}t=\\int_{-\\infty}^{x}\\mathrm{e}^{u+T}f(u+T)\\,\\mathrm{d}u.\n$$\n\n因为 $f(x)$ 以 $T$ 为周期，所以 $f(u+T)=f(u)$，提取 $\\mathrm{e}^{T}$：\n\n$$\n\\int_{-\\infty}^{x+T}\\mathrm{e}^{t}f(t)\\,\\mathrm{d}t=\\mathrm{e}^{T}\\int_{-\\infty}^{x}\\mathrm{e}^{u}f(u)\\,\\mathrm{d}u=\\mathrm{e}^{T}\\int_{-\\infty}^{x}\\mathrm{e}^{t}f(t)\\,\\mathrm{d}t.\n$$\n\n代回 $y(x+T)$：\n\n$$\ny(x+T)=\\mathrm{e}^{-x-T}\\left(\\mathrm{e}^{T}\\int_{-\\infty}^{x}\\mathrm{e}^{t}f(t)\\,\\mathrm{d}t+C\\right)=\\mathrm{e}^{-x}\\int_{-\\infty}^{x}\\mathrm{e}^{t}f(t)\\,\\mathrm{d}t+C\\mathrm{e}^{-x-T}.\n$$\n\n现在令 $y(x+T)=y(x)$：\n\n$$\n\\mathrm{e}^{-x}\\int_{-\\infty}^{x}\\mathrm{e}^{t}f(t)\\,\\mathrm{d}t+C\\mathrm{e}^{-x-T}=\\mathrm{e}^{-x}\\int_{-\\infty}^{x}\\mathrm{e}^{t}f(t)\\,\\mathrm{d}t+C\\mathrm{e}^{-x}.\n$$\n\n两边消去相同的积分项，得到\n\n$$\nC\\mathrm{e}^{-x-T}=C\\mathrm{e}^{-x}.\n$$\n\n因为 $\\mathrm{e}^{-x}\\ne0$，两边同除以 $\\mathrm{e}^{-x}$，得\n\n$$\nC\\mathrm{e}^{-T}=C\\quad\\Longrightarrow\\quad C\\left(\\mathrm{e}^{-T}-1\\right)=0.\n$$\n\n因为周期 $T>0$，所以 $\\mathrm{e}^{-T}\\ne1$。唯一解必须是 $C=0$。\n\n### 第三步：验证「有界性」\n\n当 $C=0$ 时，解为\n\n$$\ny(x)=\\mathrm{e}^{-x}\\int_{-\\infty}^{x}\\mathrm{e}^{t}f(t)\\,\\mathrm{d}t,\n$$\n\n这就是选项 A。\n\n题目还要求「有界」，我们来验证一下：因为 $f(x)$ 有界，设 $\\lvert f(x)\\rvert\\le M$。\n\n$$\n\\lvert y(x)\\rvert\\le\\mathrm{e}^{-x}\\int_{-\\infty}^{x}\\mathrm{e}^{t}\\lvert f(t)\\rvert\\,\\mathrm{d}t\\le M\\mathrm{e}^{-x}\\int_{-\\infty}^{x}\\mathrm{e}^{t}\\,\\mathrm{d}t=M\\mathrm{e}^{-x}\\left[\\mathrm{e}^{t}\\right]_{-\\infty}^{x}=M\\mathrm{e}^{-x}\\mathrm{e}^{x}=M.\n$$\n\n所以 $\\lvert y(x)\\rvert\\le M$，满足有界性。\n\n## ⚠️ 避坑指南与复盘\n\n1. 反常积分收敛的意义：题目为什么强调 $\\int_{-\\infty}^{0}\\mathrm{e}^{x}f(x)\\,\\mathrm{d}x$ 收敛？因为只有它收敛，我们写出通解 $\\mathrm{e}^{-x}\\int_{-\\infty}^{x}\\mathrm{e}^{t}f(t)\\,\\mathrm{d}t$ 时才是有意义的。如果发散，这个解在负无穷处就爆炸了。\n\n2. 通解的积分下限：对于一阶线性方程，如果题目考查整个实数轴上的解，积分下限通常取 $-\\infty$（结合收敛条件）或 $0$。如果取 $0$，常数 $C$ 会吸收掉 $\\int_{-\\infty}^{0}$ 的部分。\n\n3. $C=0$ 的必然性：在周期性的要求下，$C\\left(\\mathrm{e}^{-T}-1\\right)=0$ 只能推出 $C=0$。如果题目没有要求有界，仅仅要求周期性，那么 $C=0$ 依然是必然的。\n\n## 🌟 考场实战总结口诀\n\n> 一阶线性求通解，积分下限负无穷；代入周期等式算，平移提取常数项；指数不同必为零，特值代入秒选 A。\n",
+          "tags": [
+            "考研数学",
+            "高数",
+            "错题",
+            "微分方程",
+            "周期解"
+          ],
+          "sourcePath": "06-Resources/学习/考研/考研数学/错题本/原档案/高数/高数错题-一阶线性方程在负无穷下限的有界周期解（通解定常数与特值秒选）.md",
+          "isPastExam": false
+        },
+        {
+          "id": "06-Resources/学习/考研/考研数学/错题本/原档案/高数/高数错题-柱壳法求旋转体体积与数列极限（三角降幂与分部积分端点抵消）.md",
+          "date": "2026-12-06",
+          "titleMarkdown": "📝 考研数学错题整理：柱壳法求旋转体体积与数列极限",
+          "title": "📝 考研数学错题整理：柱壳法求旋转体体积与数列极限",
+          "subject": "高数",
+          "chapter": "定积分的应用",
+          "topic": "",
+          "methods": [],
+          "question": "",
+          "keyPoints": [],
+          "pitfalls": [],
+          "answer": "",
+          "content": "\n# 📝 考研数学错题整理：柱壳法求旋转体体积与数列极限\n\n## 📌 【原题呈现】\n\n(15) 设曲线 $y=\\cos^{2}x$，$x\\in[0,n\\pi]$（$n=1,2,\\cdots$），该曲线与 $x$ 轴、$y$ 轴及 $x=n\\pi$ 所围图形绕 $y$ 轴旋转一周所得旋转体的体积为 $V_n$，则\n\n$$\n\\lim_{n\\to\\infty}\\frac{V_n}{(n+1)^{2}}=\\underline{\\qquad}\n$$\n\n正确答案：$\\frac{1}{2}\\pi^{3}$\n\n## 💡 【考点提炼】\n\n1. 旋转体体积公式（柱壳法）：图形绕 $y$ 轴旋转，若使用 $x$ 作为积分变量，公式为 $V=\\int_{a}^{b}2\\pi x\\cdot f(x)\\,\\mathrm{d}x$。\n2. 三角降幂公式：$\\cos^{2}x=\\frac{1+\\cos 2x}{2}$（处理平方项必用）。\n3. 分部积分法：$\\int u\\,\\mathrm{d}v=uv-\\int v\\,\\mathrm{d}u$。\n4. 周期函数的积分性质：$\\sin(2n\\pi)=0$，$\\cos(2n\\pi)=1$。\n\n## 🚀 【解题步骤与逻辑拆解】\n\n### 第一步：列体积积分式（千万别漏 $x$）\n\n图形绕 $y$ 轴旋转，使用柱壳法（圆柱壳法）。微元体积 $\\mathrm{d}V=2\\pi\\cdot(\\text{半径})\\cdot(\\text{高})\\cdot\\mathrm{d}x$。\n\n在这里，半径是 $x$，高是 $y=\\cos^{2}x$。\n\n$$\nV_n=\\int_{0}^{n\\pi}2\\pi x\\cos^{2}x\\,\\mathrm{d}x\n$$\n\n### 第二步：三角降幂与拆分\n\n利用降幂公式 $\\cos^{2}x=\\frac{1+\\cos 2x}{2}$，提取常数 $\\pi$：\n\n$$\nV_n=2\\pi\\int_{0}^{n\\pi}x\\cdot\\frac{1+\\cos 2x}{2}\\,\\mathrm{d}x=\\mathbf{\\pi\\int_{0}^{n\\pi}x\\left(1+\\cos 2x\\right)\\mathrm{d}x}\n$$\n\n将其拆分为两个积分：\n\n$$\nV_n=\\pi\\int_{0}^{n\\pi}x\\,\\mathrm{d}x+\\pi\\int_{0}^{n\\pi}x\\cos 2x\\,\\mathrm{d}x\n$$\n\n### 第三步：计算第一项\n\n$$\n\\pi\\int_{0}^{n\\pi}x\\,\\mathrm{d}x=\\pi\\left[\\frac{1}{2}x^{2}\\right]_{0}^{n\\pi}=\\pi\\cdot\\frac{1}{2}(n\\pi)^{2}=\\mathbf{\\frac{1}{2}n^{2}\\pi^{3}}\n$$\n\n### 第四步：计算第二项（分部积分）\n\n要算 $\\int_{0}^{n\\pi}x\\cos 2x\\,\\mathrm{d}x$，利用分部积分法（把 $\\cos 2x\\,\\mathrm{d}x$ 凑成 $\\mathrm{d}\\left(\\frac{1}{2}\\sin 2x\\right)$）：\n\n$$\n\\int x\\cos 2x\\,\\mathrm{d}x=\\frac{1}{2}\\int x\\,\\mathrm{d}\\left(\\sin 2x\\right)=\\frac{1}{2}\\left[x\\sin 2x-\\int\\sin 2x\\,\\mathrm{d}x\\right]=\\frac{1}{2}\\left[x\\sin 2x+\\frac{1}{2}\\cos 2x\\right]\n$$\n\n代入上下限 $0$ 和 $n\\pi$：\n\n- 上限 $n\\pi$：因为 $n$ 是整数，$\\sin(2n\\pi)=0$，$\\cos(2n\\pi)=1$。所以这部分等于 $\\frac{1}{2}\\left[0+\\frac{1}{2}\\right]=\\frac{1}{4}$。\n- 下限 $0$：$\\sin 0=0$，$\\cos 0=1$。等于 $\\frac{1}{2}\\left[0+\\frac{1}{2}\\right]=\\frac{1}{4}$。\n\n上下限相减：$\\frac{1}{4}-\\frac{1}{4}=0$。\n\n（注：这就是为什么标准答案里第二项积完等于 $0$ 的原因，利用周期性直接抵消了。）\n\n### 第五步：得出 $V_n$ 并求极限\n\n所以，体积 $V_n$ 仅由第一项决定：\n\n$$\n\\mathbf{V_n=\\frac{1}{2}n^{2}\\pi^{3}}\n$$\n\n代入所求极限：\n\n$$\n\\lim_{n\\to\\infty}\\frac{V_n}{(n+1)^{2}}=\\frac{1}{2}\\pi^{3}\\lim_{n\\to\\infty}\\frac{n^{2}}{(n+1)^{2}}=\\frac{1}{2}\\pi^{3}\\lim_{n\\to\\infty}\\frac{n^{2}}{n^{2}+2n+1}=\\mathbf{\\frac{1}{2}\\pi^{3}}\n$$\n\n## ⚠️ 【避坑指南与复盘】\n\n1. 绕 $y$ 轴旋转千万别用错公式：\n\n- 如果非要用圆盘法（对 $y$ 积分），需要把 $x$ 解出来，即 $x=\\arccos\\sqrt{y}$，这非常痛苦。\n- 用柱壳法（对 $x$ 积分），只需写 $2\\pi x f(x)$，这是在函数以 $y=f(x)$ 给出时的绝对首选。\n\n2. 别忘了乘半径 $x$：很多同学只记得 $2\\pi\\int f(x)\\,\\mathrm{d}x$，那是错的！绕 $y$ 轴旋转，半径是 $x$，必须乘上去。\n\n3. 分部积分的符号：$\\int x\\cos 2x\\,\\mathrm{d}x$ 时，凑微分是 $\\mathrm{d}\\left(\\sin 2x\\right)$，会多出一个 $\\frac{1}{2}$，一定要细心。标准答案在这一步用方括号写了很长一串，我们把具体的计算过程展开，你对照着看就会清晰很多。\n\n## 🌟 【考场实战口诀】\n\n> 绕 $y$ 旋转求体积，柱壳公式 $2\\pi x$ 要牢记；遇到平方先降幂，分部积分定乾坤；周期端点代正弦，一半归零一半留。\n",
+          "tags": [
+            "考研数学",
+            "高数",
+            "错题",
+            "定积分应用",
+            "旋转体体积"
+          ],
+          "sourcePath": "06-Resources/学习/考研/考研数学/错题本/原档案/高数/高数错题-柱壳法求旋转体体积与数列极限（三角降幂与分部积分端点抵消）.md",
+          "isPastExam": false
+        }
+      ]
+    },
     {
       "date": "2026-12-04",
       "count": 3,
