@@ -1,9 +1,150 @@
 {
-  "generatedAt": "2026-12-06T14:22:00.440Z",
+  "generatedAt": "2026-12-08T14:02:44.209Z",
   "source": "06-Resources/学习/考研/考研数学/错题本/原档案",
-  "totalNotes": 590,
-  "totalDays": 112,
+  "totalNotes": 595,
+  "totalDays": 113,
   "days": [
+    {
+      "date": "2026-12-08",
+      "count": 5,
+      "subjectCounts": {
+        "线代": 1,
+        "高数": 4
+      },
+      "topics": [],
+      "takeaways": [],
+      "summary": "5 道错题 · 线代 1 道、高数 4 道",
+      "items": [
+        {
+          "id": "06-Resources/学习/考研/考研数学/错题本/原档案/高数/高数错题-对数等价无穷小与分子有理化反求参数a.md",
+          "date": "2026-12-08",
+          "titleMarkdown": "📝 考研数学错题整理：对数等价无穷小与极限反求参数",
+          "title": "📝 考研数学错题整理：对数等价无穷小与极限反求参数",
+          "subject": "高数",
+          "chapter": "函数极限与连续",
+          "topic": "",
+          "methods": [],
+          "question": "",
+          "keyPoints": [],
+          "pitfalls": [],
+          "answer": "",
+          "content": "\n# 📝 考研数学错题整理：对数等价无穷小与极限反求参数\n\n## 📌 【原题呈现】\n\n设 $a>0$，且\n\n$$\n\\lim_{x\\to+\\infty}\\left(\\ln\\frac{x+\\sqrt{x^{2}+1}}{x+\\sqrt{x^{2}-1}}\\right)\\left[\\ln\\frac{x+a}{x-a}\\right]^{-2}=\\frac{1}{8}\n$$\n\n则 $a=$（　）\n\nA. $1$　　　B. $\\frac{1}{2}$　　　C. $2$　　　D. $e$\n\n正确答案：A\n\n## 💡 【考点提炼】\n\n1. **对数型等价无穷小**：当 $u\\to 0$ 时，$\\ln(1+u)\\sim u$。这是处理\"对数里套比值\"的极限的核心武器。\n2. **分子有理化**：遇到 $\\sqrt{A}-\\sqrt{B}$，分子分母同乘 $\\sqrt{A}+\\sqrt{B}$，用平方差消掉根号。\n3. **无穷大主部提取**：$x\\to+\\infty$ 时只看最高次项，$\\sqrt{x^{2}+c}\\sim x$。\n\n## 🚨 【核心痛点与破局思路】\n\n**痛点**：两个对数都\"不像\"能直接算。第一个对数的真数在 $x\\to+\\infty$ 时趋近 $1$，是伪装的零比零结构；第二个是 $\\ln$ 的 $-2$ 次方，看上去更凶。\n\n**破局点**：两个对数都强行凑成 $\\ln(1+u)$ 的标准形，凑出无穷小之后立刻降维成代数分式；剩下的根号差用有理化一刀切掉。\n\n## 🚀 【解题步骤与逻辑拆解】\n\n### 第一步：第一个对数凑 $\\ln(1+u)$\n\n真数减去 $1$：\n\n$$\n\\frac{x+\\sqrt{x^{2}+1}}{x+\\sqrt{x^{2}-1}}-1=\\frac{\\sqrt{x^{2}+1}-\\sqrt{x^{2}-1}}{x+\\sqrt{x^{2}-1}}\n$$\n\n令\n\n$$\nu=\\frac{\\sqrt{x^{2}+1}-\\sqrt{x^{2}-1}}{x+\\sqrt{x^{2}-1}}\n$$\n\n$x\\to+\\infty$ 时分子趋于 $0$、分母趋于 $+\\infty$，故 $u\\to 0$，可用 $\\ln(1+u)\\sim u$：\n\n$$\n\\ln\\frac{x+\\sqrt{x^{2}+1}}{x+\\sqrt{x^{2}-1}}\\sim u=\\frac{\\sqrt{x^{2}+1}-\\sqrt{x^{2}-1}}{x+\\sqrt{x^{2}-1}}\n$$\n\n### 第二步：对分子有理化\n\n$$\n\\sqrt{x^{2}+1}-\\sqrt{x^{2}-1}=\\frac{\\left(x^{2}+1\\right)-\\left(x^{2}-1\\right)}{\\sqrt{x^{2}+1}+\\sqrt{x^{2}-1}}=\\frac{2}{\\sqrt{x^{2}+1}+\\sqrt{x^{2}-1}}\n$$\n\n代回 $u$：\n\n$$\nu\\sim\\frac{2}{\\left(x+\\sqrt{x^{2}-1}\\right)\\left(\\sqrt{x^{2}+1}+\\sqrt{x^{2}-1}\\right)}\n$$\n\n分母两个因子分别提主部：\n\n$$\nx+\\sqrt{x^{2}-1}\\sim 2x,\\qquad \\sqrt{x^{2}+1}+\\sqrt{x^{2}-1}\\sim 2x\n$$\n\n于是\n\n$$\nu\\sim\\frac{2}{2x\\cdot 2x}=\\frac{2}{4x^{2}}=\\frac{1}{2x^{2}}\n$$\n\n即第一个对数项 $\\sim\\frac{1}{2x^{2}}$。\n\n### 第三步：第二个对数同样凑 $\\ln(1+u)$\n\n$$\n\\frac{x+a}{x-a}=1+\\frac{2a}{x-a},\\qquad \\frac{2a}{x-a}\\to 0\n$$\n\n$$\n\\ln\\frac{x+a}{x-a}=\\ln\\left(1+\\frac{2a}{x-a}\\right)\\sim\\frac{2a}{x-a}\\sim\\frac{2a}{x}\n$$\n\n取 $-2$ 次方：\n\n$$\n\\left[\\ln\\frac{x+a}{x-a}\\right]^{-2}\\sim\\left(\\frac{2a}{x}\\right)^{-2}=\\frac{x^{2}}{4a^{2}}\n$$\n\n### 第四步：代入原式求极限\n\n两个等价因子构成乘积，可整体替换：\n\n$$\n\\lim_{x\\to+\\infty}\\frac{1}{2x^{2}}\\cdot\\frac{x^{2}}{4a^{2}}=\\lim_{x\\to+\\infty}\\frac{1}{8a^{2}}=\\frac{1}{8a^{2}}\n$$\n\n由题意\n\n$$\n\\frac{1}{8a^{2}}=\\frac{1}{8}\\Longrightarrow a^{2}=1\n$$\n\n又 $a>0$，故\n\n$$\na=1\n$$\n\n选 A。\n\n## ⚠️ 【避坑指南与复盘】\n\n1. **等价替换只在乘除因子中放行**。本题两部分恰好是相乘的因子，替换后极限为 $\\frac{1}{8}$ 这一非零常数，替换合法。若是加减结构，必须保证替换后精度一致（上泰勒），否则会丢阶。\n2. **严谨性补一句**：设两部分分别为 $f_{1},f_{2}$，若 $\\frac{g_{1}}{f_{1}}\\to 1$、$\\frac{g_{2}}{f_{2}}\\to 1$，则 $\\frac{g_{1}g_{2}}{f_{1}f_{2}}\\to 1$，乘积的等价替换因此成立；除以等价因子同理，但**加减法不能拆开单独替换**。\n3. **凑 $1+u$ 是条件反射**。看到 $\\ln\\frac{A}{B}$，第一反应写 $\\ln\\left(1+\\frac{A-B}{B}\\right)$；看到 $\\ln\\frac{x+a}{x-a}$ 直接算出 $\\frac{2a}{x-a}$，别去展开对数。\n4. **根式主部要敢用**：$\\sqrt{x^{2}+c}\\sim x$ 让分母从\"两位根号\"缩成\"$2x$\"，草稿上写清即可，考场直接省半分钟。\n5. **别漏 $a>0$**：$a^{2}=1$ 有两个根，题目条件只留 $a=1$，这是最常见的掉分点。\n\n## 🌟 【考场实战口诀】\n\n> 对数求极限，先凑 $1+u$；分子有理化，消掉根号差；整体看主部，高阶全抹杀；算出极限值，反解参数 $a$。\n",
+          "tags": [
+            "考研数学",
+            "高数",
+            "错题",
+            "极限",
+            "等价无穷小",
+            "有理化"
+          ],
+          "sourcePath": "06-Resources/学习/考研/考研数学/错题本/原档案/高数/高数错题-对数等价无穷小与分子有理化反求参数a.md",
+          "isPastExam": false
+        },
+        {
+          "id": "06-Resources/学习/考研/考研数学/错题本/原档案/高数/高数错题-二重积分变限求导化微分方程与柱壳法求旋转体体积.md",
+          "date": "2026-12-08",
+          "titleMarkdown": "📝 考研数学错题整理：二重积分变限求导与微分方程综合",
+          "title": "📝 考研数学错题整理：二重积分变限求导与微分方程综合",
+          "subject": "高数",
+          "chapter": "二重积分",
+          "topic": "",
+          "methods": [],
+          "question": "",
+          "keyPoints": [],
+          "pitfalls": [],
+          "answer": "",
+          "content": "\n# 📝 考研数学错题整理：二重积分变限求导与微分方程综合\n\n## 📌 【原题呈现】\n\n（20）（本题满分 $12$ 分）设\n\n$$\nD=\\left\\{(x,y)\\ \\middle|\\ x^{2}+y^{2}\\le t^{2}\\right\\},\\qquad t\\ge 0\n$$\n\n$f(t)$ 有连续导数，且满足\n\n$$\nf(t)=\\frac{1}{2\\pi}\\iint_{D}f\\left(t-\\sqrt{x^{2}+y^{2}}\\right)\\mathrm{d}x\\mathrm{d}y+t\n$$\n\n（I）求 $f(x)$；\n\n（II）求 $y=f(x)$ 与 $x$ 轴及直线 $x=1$ 所围图形绕 $y$ 轴旋转一周所得旋转体的体积。\n\n## 🚨 【核心痛点：为什么不能把二重积分设成常数 $A$】\n\n**我的易错思路**：遇到复杂的二重积分，下意识想设\n\n$$\n\\iint_{D}f\\left(t-\\sqrt{x^{2}+y^{2}}\\right)\\mathrm{d}x\\mathrm{d}y=A\\quad(\\text{常数})\n$$\n\n代回原式直接解出解析式。\n\n**为什么错**：只有**积分区域与上下限全是常数、且被积函数不含参变量**时，积分结果才是常数。本题有两处都在动：\n\n1. 区域是半径为 $t$ 的圆，$t$ 一变，圆就膨胀；\n2. 被积函数里还嵌着 $t$。\n\n两者同时依赖 $t$，积分结果必然是关于 $t$ 的**函数**，不可能是常数。\n\n**判据一句话**：**积分限含参 $\\Longrightarrow$ 结果是函数；积分限含参还想设常数 $\\Longrightarrow$ 必错。**\n\n## 🚀 【第（I）问：求 $f(x)$（四步破局）】\n\n### 第一步：极坐标把二重积分降成一重\n\n令 $x=r\\cos\\theta$，$y=r\\sin\\theta$，则\n\n$$\nD:\\ 0\\le\\theta\\le 2\\pi,\\qquad 0\\le r\\le t,\\qquad \\mathrm{d}x\\mathrm{d}y=r\\,\\mathrm{d}r\\mathrm{d}\\theta\n$$\n\n且 $\\sqrt{x^{2}+y^{2}}=r$，故\n\n$$\n\\iint_{D}f\\left(t-\\sqrt{x^{2}+y^{2}}\\right)\\mathrm{d}x\\mathrm{d}y=\\int_{0}^{2\\pi}\\mathrm{d}\\theta\\int_{0}^{t}f(t-r)\\,r\\,\\mathrm{d}r=2\\pi\\int_{0}^{t}r f(t-r)\\,\\mathrm{d}r\n$$\n\n代回原方程，两边除以 $2\\pi$：\n\n$$\nf(t)=\\int_{0}^{t}r f(t-r)\\,\\mathrm{d}r+t\n\\tag{1}\n$$\n\n**这一步的意义**：被积函数里只剩 $t-r$ 一个整体，角变量被彻底消掉，二重积分降维成功。\n\n### 第二步：换元，把 $t$ 从被积函数里剥离出来\n\n令 $u=t-r$，则 $r=t-u$，$\\mathrm{d}r=-\\mathrm{d}u$；且\n\n$$\nr=0\\Longrightarrow u=t,\\qquad r=t\\Longrightarrow u=0\n$$\n\n于是\n\n$$\n\\int_{0}^{t}r f(t-r)\\,\\mathrm{d}r=\\int_{t}^{0}(t-u)f(u)\\left(-\\mathrm{d}u\\right)=\\int_{0}^{t}(t-u)f(u)\\,\\mathrm{d}u\n$$\n\n把 $t$ 按 $u$ 视作常数提到积分号外：\n\n$$\n\\int_{0}^{t}(t-u)f(u)\\,\\mathrm{d}u=t\\int_{0}^{t}f(u)\\,\\mathrm{d}u-\\int_{0}^{t}u f(u)\\,\\mathrm{d}u\n$$\n\n式（1）化为\n\n$$\nf(t)=t\\int_{0}^{t}f(u)\\,\\mathrm{d}u-\\int_{0}^{t}u f(u)\\,\\mathrm{d}u+t\n\\tag{2}\n$$\n\n**为什么要换元**：变限积分要对 $t$ 求导，被积函数里就不该再出现 $t$；否则只能用含参积分求导公式，容易写漏一项。换成 $u$ 之后 $t$ 只出现在上限和外面的系数里，求导一目了然。\n\n### 第三步：两次求导，化成微分方程\n\n对式（2）求导。**第一项是乘积，必须用乘积求导法则**：\n\n$$\n\\frac{\\mathrm{d}}{\\mathrm{d}t}\\left[t\\int_{0}^{t}f(u)\\,\\mathrm{d}u\\right]\n=1\\cdot\\int_{0}^{t}f(u)\\,\\mathrm{d}u+t\\cdot f(t)\n$$\n\n第二项用变上限积分求导，第三项求导为 $1$：\n\n$$\nf'(t)=\\left(\\int_{0}^{t}f(u)\\,\\mathrm{d}u+t f(t)\\right)-t f(t)+1\n$$\n\n两个 $t f(t)$ 恰好抵消：\n\n$$\nf'(t)=\\int_{0}^{t}f(u)\\,\\mathrm{d}u+1\n\\tag{3}\n$$\n\n再对式（3）求导：\n\n$$\nf''(t)=f(t)\\Longrightarrow f''(t)-f(t)=0\n$$\n\n二阶常系数齐次线性方程，特征方程\n\n$$\n\\lambda^{2}-1=0\\Longrightarrow \\lambda=\\pm 1\n$$\n\n通解\n\n$$\nf(t)=C_{1}e^{t}+C_{2}e^{-t}\n$$\n\n### 第四步：回到原式找初值，定常数\n\n**初值必须从原始等式取，不能凭空设定**：\n\n式（1）令 $t=0$（积分为零）：\n\n$$\nf(0)=0+0=0\n$$\n\n式（3）令 $t=0$：\n\n$$\nf'(0)=0+1=1\n$$\n\n代入通解：\n\n$$\n\\begin{cases}\nC_{1}+C_{2}=0\\\\\nC_{1}-C_{2}=1\n\\end{cases}\n\\Longrightarrow\nC_{1}=\\frac{1}{2},\\qquad C_{2}=-\\frac{1}{2}\n$$\n\n所以\n\n$$\nf(x)=\\frac{1}{2}\\left(e^{x}-e^{-x}\\right)\n$$\n\n**答案**：$f(x)=\\frac{1}{2}\\left(e^{x}-e^{-x}\\right)$，即 $f(x)=\\sinh x$。\n\n### 🧪 回代验证（草稿纸 30 秒，考场保命）\n\n把 $f=\\sinh$ 代回式（1）左边之外的部分：\n\n$$\n\\int_{0}^{t}r\\sinh(t-r)\\,\\mathrm{d}r\n$$\n\n令 $u=t-r$：\n\n$$\n=\\int_{0}^{t}(t-u)\\sinh u\\,\\mathrm{d}u=t\\int_{0}^{t}\\sinh u\\,\\mathrm{d}u-\\int_{0}^{t}u\\sinh u\\,\\mathrm{d}u\n$$\n\n其中\n\n$$\n\\int_{0}^{t}\\sinh u\\,\\mathrm{d}u=\\cosh t-1\n$$\n\n$$\n\\int_{0}^{t}u\\sinh u\\,\\mathrm{d}u=\\left[u\\cosh u-\\sinh u\\right]_{0}^{t}=t\\cosh t-\\sinh t\n$$\n\n代入：\n\n$$\nt\\left(\\cosh t-1\\right)-\\left(t\\cosh t-\\sinh t\\right)=\\sinh t-t\n$$\n\n再加外面的 $t$，得 $\\sinh t$，与原式吻合。✅\n\n## 🚀 【第（II）问：柱壳法求旋转体体积】\n\n### 第一步：判断用哪种方法\n\n图形由 $y=f(x)$、$x$ 轴、$x=1$ 围成，绕 **$y$ 轴**旋转：\n\n- 用**柱壳法**：以 $x$ 为积分变量，一层壳半径 $x$、高 $f(x)$、厚 $\\mathrm{d}x$，直接列式，不必解出反函数；\n- 若用圆盘法就要把 $y=f(x)$ 反解成 $x=g(y)$，$f(x)=\\sinh x$ 的反函数是反双曲正弦，白费力气。\n\n**柱壳法公式**：\n\n$$\nV=2\\pi\\int_{a}^{b}x\\,f(x)\\,\\mathrm{d}x\n$$\n\n### 第二步：列式\n\n$f(x)=\\sinh x$ 在 $[0,1]$ 上单调增且 $f(0)=0$，图形为 $0\\le y\\le \\sinh x$，$0\\le x\\le 1$。故\n\n$$\nV=2\\pi\\int_{0}^{1}x\\cdot\\frac{e^{x}-e^{-x}}{2}\\,\\mathrm{d}x=\\pi\\int_{0}^{1}x\\left(e^{x}-e^{-x}\\right)\\mathrm{d}x\n$$\n\n### 第三步：分部积分\n\n$$\n\\int x e^{x}\\,\\mathrm{d}x=x e^{x}-e^{x}\n$$\n\n$$\n\\int x e^{-x}\\,\\mathrm{d}x=-x e^{-x}-e^{-x}\n$$\n\n分别代上下限：\n\n$$\n\\left[x e^{x}-e^{x}\\right]_{0}^{1}=\\left(e-e\\right)-\\left(0-1\\right)=1\n$$\n\n$$\n\\left[-x e^{-x}-e^{-x}\\right]_{0}^{1}=\\left(-e^{-1}-e^{-1}\\right)-\\left(0-1\\right)=1-2e^{-1}\n$$\n\n### 第四步：相减\n\n$$\nV=\\pi\\left[1-\\left(1-2e^{-1}\\right)\\right]=\\pi\\cdot 2e^{-1}=2\\pi e^{-1}\n$$\n\n**答案**：$V=2\\pi e^{-1}$。\n\n### 🧪 换一种方法验算（古尔丁定理/Pappus）\n\n面积\n\n$$\nA=\\int_{0}^{1}\\sinh x\\,\\mathrm{d}x=\\cosh 1-1\n$$\n\n形心横坐标乘面积\n\n$$\n\\bar{x}A=\\int_{0}^{1}x\\sinh x\\,\\mathrm{d}x=\\left[x\\cosh x-\\sinh x\\right]_{0}^{1}=\\cosh 1-\\sinh 1=e^{-1}\n$$\n\n故\n\n$$\nV=2\\pi\\bar{x}A=2\\pi e^{-1}\n$$\n\n两种方法一致 ✅。顺带记住一个好用的恒等式：$\\cosh 1-\\sinh 1=e^{-1}$。\n\n## ⚠️ 【避坑指南与复盘】\n\n1. **变限积分里的乘积求导是丢分重灾区**。$t\\int_{0}^{t}f(u)\\,\\mathrm{d}u$ 求导时，$t$ 在求导变量上，必须用 $(uv)'=u'v+uv'$，得到 $\\int_{0}^{t}f+t f(t)$。直接写 $t f(t)$ 或直接写 $\\int_{0}^{t}f$ 都错。\n2. **正因为有乘积法则，$t f(t)$ 才能与第二项的 $-t f(t)$ 抵消**。如果这里算错，$f'$ 里会多出 $2t f(t)$，方程直接变成非齐次的另一道题——所以这里既是易错点，也是命题人埋的\"巧合奖励\"。\n3. **初值只能从原式取**。$f(0)$ 从式（1）取，$f'(0)$ 从式（3）取。不要凭\"感觉\"设 $f'(0)=0$ 之类。\n4. **区域内含参不能设常数**。这条判断要变成反射：看到 $\\iint_{D_t}$ 或上限含 $t$，就知道结果是函数，老老实实求导。\n5. **柱壳法 vs 圆盘法的选择**：绕 $y$ 轴且函数以 $y=f(x)$ 给出 $\\Rightarrow$ 柱壳法；绕 $x$ 轴且函数以 $x=g(y)$ 给出 $\\Rightarrow$ 柱壳法。核心是**别去解反函数**。\n6. **柱壳法的半径别写错**。绕 $y$ 轴时半径是 $x$（到旋转轴的距离），高是 $f(x)$，所以是 $2\\pi x f(x)$；绕 $x$ 轴时半径是 $y$，高是 $g(y)$，即 $2\\pi y g(y)$。\n7. **化简 $e$ 的负幂**。最终答案写成 $2\\pi e^{-1}$ 或 $\\frac{2\\pi}{e}$ 均可，但别停在 $\\pi\\left(1-1+2e^{-1}\\right)$ 这种半成品。\n\n## 🌟 【考场实战口诀】\n\n> 区域含参设常数，大错特错必踩坑；\n> 极坐标把二重降，换元剥离变上限；\n> 乘积求导仔细看，两项抵消化方程；\n> 初值回代原等式，特征根定通解形；\n> 柱壳公式求体积，分部积分算到底。\n",
+          "tags": [
+            "考研数学",
+            "高数",
+            "错题",
+            "二重积分",
+            "变限积分",
+            "微分方程",
+            "旋转体体积"
+          ],
+          "sourcePath": "06-Resources/学习/考研/考研数学/错题本/原档案/高数/高数错题-二重积分变限求导化微分方程与柱壳法求旋转体体积.md",
+          "isPastExam": false
+        },
+        {
+          "id": "06-Resources/学习/考研/考研数学/错题本/原档案/高数/高数错题-欧拉齐次函数定理求偏导与1的无穷型极限（全增量代泰勒）.md",
+          "date": "2026-12-08",
+          "titleMarkdown": "📝 考研数学错题整理：欧拉齐次函数定理与 $1^{\\infty}$ 型极限",
+          "title": "📝 考研数学错题整理：欧拉齐次函数定理与 $1^{\\infty}$ 型极限",
+          "subject": "高数",
+          "chapter": "多元函数微分学",
+          "topic": "",
+          "methods": [],
+          "question": "",
+          "keyPoints": [],
+          "pitfalls": [],
+          "answer": "",
+          "content": "\n# 📝 考研数学错题整理：欧拉齐次函数定理与 $1^{\\infty}$ 型极限\n\n## 📌 【原题呈现】\n\n设 $f(u,v)$ 有一阶连续偏导数，且\n\n$$\nf(tu,tv)=t^{2}f(u,v),\\qquad t\\in\\mathbb{R}\n$$\n\n已知 $f(1,2)=0$，$f'_{u}(1,2)=2$。\n\n（I）求 $\\mathrm{d}f\\big|_{(1,2)}$；\n\n（II）求\n\n$$\n\\lim_{x\\to 0}\\left[1+f\\left(x-\\sin x+1,\\ \\sqrt{x^{3}+1}+1\\right)\\right]^{\\frac{1}{x^{3}}}\n$$\n\n## 🚨 【核心痛点与破局思路】\n\n**痛点**：题目只给了 $f'_{u}(1,2)$，**没给** $f'_{v}(1,2)$。而全微分需要两个偏导，第二问的极限又完全依赖这个全微分。缺一块拼图。\n\n**破局点**：齐次等式 $f(tu,tv)=t^{2}f(u,v)$ 是一个\"恒等式\"，对参数 $t$ 求导是最廉价的信息提取器——一次求导就能把 $f'_{u}$ 与 $f'_{v}$ 用代数关系绑在一起。\n\n**这一步的本质**：形如 $f(tu,tv)=t^{n}f(u,v)$ 的函数叫 $n$ 次齐次函数；对 $t$ 求导即得**欧拉齐次函数定理**。本题 $n=2$。\n\n## 🚀 【第（I）问：对 $t$ 求导，榨出偏导关系】\n\n### 第一步：两边对 $t$ 求导（$u,v$ 视为常数）\n\n左边用多元复合函数链式法则，注意 $\\frac{\\partial (tu)}{\\partial t}=u$、$\\frac{\\partial (tv)}{\\partial t}=v$：\n\n$$\n\\frac{\\mathrm{d}}{\\mathrm{d}t}f(tu,tv)=f'_{u}(tu,tv)\\cdot u+f'_{v}(tu,tv)\\cdot v\n$$\n\n右边：\n\n$$\n\\frac{\\mathrm{d}}{\\mathrm{d}t}\\left[t^{2}f(u,v)\\right]=2t\\,f(u,v)\n$$\n\n令两边相等：\n\n$$\nu\\,f'_{u}(tu,tv)+v\\,f'_{v}(tu,tv)=2t\\,f(u,v)\n\\tag{1}\n$$\n\n**这就是欧拉齐次函数定理**（$n$ 次齐次：$u f'_{u}+v f'_{v}=n f$）。\n\n### 第二步：代入 $(u,v,t)=(1,2,1)$\n\n$$\n1\\cdot f'_{u}(1,2)+2\\cdot f'_{v}(1,2)=2\\cdot 1\\cdot f(1,2)\n$$\n\n代入 $f'_{u}(1,2)=2$、$f(1,2)=0$：\n\n$$\n2+2f'_{v}(1,2)=0\\Longrightarrow f'_{v}(1,2)=-1\n$$\n\n### 第三步：写出全微分\n\n$$\n\\mathrm{d}f\\big|_{(1,2)}=f'_{u}(1,2)\\,\\mathrm{d}u+f'_{v}(1,2)\\,\\mathrm{d}v=2\\,\\mathrm{d}u-\\mathrm{d}v\n$$\n\n**答案**：$\\mathrm{d}f\\big|_{(1,2)}=2\\,\\mathrm{d}u-\\mathrm{d}v$。\n\n**小技巧**：也可以取 $t$ 的一般值先得 $u f'_{u}(tu,tv)+v f'_{v}(tu,tv)=2t f(u,v)$，再令 $t=1$。两种写法等价，直接令 $t=1$ 更快。\n\n## 🚀 【第（II）问：$1^{\\infty}$ 型极限，用全增量代泰勒】\n\n### 第一步：识别类型\n\n$x\\to 0$ 时\n\n$$\nx-\\sin x+1\\to 1,\\qquad \\sqrt{x^{3}+1}+1\\to 2\n$$\n\n故 $f(\\cdots)\\to f(1,2)=0$，底数 $\\to 1+0=1$，指数 $\\frac{1}{x^{3}}\\to\\infty$，是 $1^{\\infty}$ 型。\n\n用标准处理 $\\lim\\,(1+\\Delta)^{\\frac{1}{\\Delta}}=e$：\n\n$$\n\\text{原式}=\\exp\\left\\{\\lim_{x\\to 0}\\frac{f\\left(x-\\sin x+1,\\ \\sqrt{x^{3}+1}+1\\right)}{x^{3}}\\right\\}\n$$\n\n### 第二步：算两个自变量的增量\n\n基准点取 $(1,2)$：\n\n$$\n\\Delta u=\\left(x-\\sin x+1\\right)-1=x-\\sin x\n$$\n\n$$\n\\Delta v=\\left(\\sqrt{x^{3}+1}+1\\right)-2=\\sqrt{x^{3}+1}-1\n$$\n\n分别用等价无穷小（即泰勒主部）：\n\n$$\nx-\\sin x=\\frac{x^{3}}{6}+o\\left(x^{3}\\right)\\sim\\frac{x^{3}}{6}\n$$\n\n$$\n\\sqrt{1+x^{3}}-1=\\left(1+x^{3}\\right)^{\\frac{1}{2}}-1\\sim\\frac{1}{2}x^{3}\n$$\n\n### 第三步：一阶泰勒（全增量公式）展开 $f$\n\n$f$ 在 $(1,2)$ 处可微（一阶偏导连续），故\n\n$$\nf(u,v)=f(1,2)+f'_{u}(1,2)\\Delta u+f'_{v}(1,2)\\Delta v+o\\left(\\sqrt{\\Delta u^{2}+\\Delta v^{2}}\\right)\n$$\n\n代入 $f(1,2)=0$、$f'_{u}=2$、$f'_{v}=-1$：\n\n$$\nf(\\cdots)=2\\cdot\\frac{x^{3}}{6}+(-1)\\cdot\\frac{x^{3}}{2}+o\\left(x^{3}\\right)=\\frac{x^{3}}{3}-\\frac{x^{3}}{2}+o\\left(x^{3}\\right)=-\\frac{x^{3}}{6}+o\\left(x^{3}\\right)\n$$\n\n### 第四步：求指数极限并还原\n\n$$\n\\lim_{x\\to 0}\\frac{f(\\cdots)}{x^{3}}=\\lim_{x\\to 0}\\frac{-\\frac{x^{3}}{6}+o\\left(x^{3}\\right)}{x^{3}}=-\\frac{1}{6}\n$$\n\n$$\n\\text{原式}=e^{-\\frac{1}{6}}\n$$\n\n**答案**：$e^{-\\frac{1}{6}}$。\n\n## 🧠 【为什么能\"直接代等价无穷小\"而不出错】\n\n关键在**精度匹配**：\n\n- 分子是 $f$ 的一次增量，量级 $O(x^{3})$；\n- 分母是 $x^{3}$。\n\n要保证商的极限正确，只需 $\\Delta u,\\Delta v$ 展开到 $x^{3}$ 这一阶，余项是 $o(x^{3})$ 即可被分母吸收。而\n\n$$\nx-\\sin x \\text{ 的最低非零项恰是 } \\frac{x^{3}}{6},\\qquad \\sqrt{1+x^{3}}-1 \\text{ 的最低非零项恰是 } \\frac{x^{3}}{2}\n$$\n\n两者同为三阶，等于\"免费\"送来了正确精度。若其中一个增量是 $O(x^{2})$，就必须多展一阶，否则分子主部算错。\n\n## ⚠️ 【避坑指南与复盘】\n\n1. **对 $t$ 求导必须补上 $u$、$v$**。链式法则里 $(tu)'_t=u$、$(tv)'_t=v$，这两个系数是最常漏的地方。漏了就变成 $f'_{u}+f'_{v}=2tf$，整题作废。\n2. **别把 $f'_{u}$ 记成对第一位的偏导就万事大吉**。这里 $f'_{u}(tu,tv)$ 是在点 $(tu,tv)$ 处取值，代入 $t=1,u=1,v=2$ 得到的是 $(1,2)$ 处，正好对上已知条件。\n3. **洛必达是下策**。对 $f\\left(x-\\sin x+1,\\sqrt{x^{3}+1}+1\\right)$ 求三次导，链式法则会炸出一堆项，极易漏。一阶泰勒等价于\"一次全微分\"，是这类题的降维打击。\n4. **$1^{\\infty}$ 三步走别跳**：取 $\\exp$、算指数极限、还原。直接写 \"$=e^{-\\frac{1}{6}}$\" 容易丢过程分。\n5. **可微前提要交代**。用一阶泰勒需要 $f$ 在 $(1,2)$ 可微；本题\"一阶偏导连续\"已保证，答题时提一句更稳。\n6. **别混淆 $\\mathrm{d}f$ 与 $\\Delta f$**。$\\mathrm{d}f\\big|_{(1,2)}=2\\mathrm{d}u-\\mathrm{d}v$ 是线性主部；第二问里用的是同一件事（全增量的一阶近似），只是把 $\\mathrm{d}u,\\mathrm{d}v$ 换成了具体增量。\n\n## 🌟 【考场实战口诀】\n\n> 齐次等式求参数，两边对 $t$ 来求导；\n> 链式法则别漏项，偏导关系全暴露；\n> 极限遇上 $1^{\\infty}$，全增量代泰勒展；\n> 增量同为三阶量，直接代换不心虚。\n",
+          "tags": [
+            "考研数学",
+            "高数",
+            "错题",
+            "多元函数微分学",
+            "齐次函数",
+            "全微分",
+            "极限"
+          ],
+          "sourcePath": "06-Resources/学习/考研/考研数学/错题本/原档案/高数/高数错题-欧拉齐次函数定理求偏导与1的无穷型极限（全增量代泰勒）.md",
+          "isPastExam": false
+        },
+        {
+          "id": "06-Resources/学习/考研/考研数学/错题本/原档案/高数/高数错题-数列增量比较与拉格朗日中值定理（等价无穷小判定）.md",
+          "date": "2026-12-08",
+          "titleMarkdown": "📝 考研数学错题整理：数列增量比较与拉格朗日中值定理",
+          "title": "📝 考研数学错题整理：数列增量比较与拉格朗日中值定理",
+          "subject": "高数",
+          "chapter": "数列极限",
+          "topic": "",
+          "methods": [],
+          "question": "",
+          "keyPoints": [],
+          "pitfalls": [],
+          "answer": "",
+          "content": "\n# 📝 考研数学错题整理：数列增量比较与拉格朗日中值定理\n\n## 📌 【原题呈现】\n\n设 $a_n>0$（$n=1,2,\\cdots$），$\\lim_{n\\to\\infty}a_n=0$，\n\n$$\nb_n=a_1+a_2+\\cdots+a_n,\\qquad \\lim_{n\\to\\infty}b_n=1\n$$\n\n则当 $n\\to\\infty$ 时，$e^{b_n}-e^{b_{n-1}}$ 是 $b_n^{e}-b_{n-1}^{e}$ 的（　）\n\nA. 等价无穷小\nB. 同阶但不等价无穷小\nC. 低阶无穷小\nD. 高阶无穷小\n\n正确答案：A\n\n## 💡 【考点提炼】\n\n1. **相邻项差**：$b_n-b_{n-1}=a_n$，且 $a_n>0$、$a_n\\to 0$。这是把\"数列\"翻译成\"自变量增量\"的钥匙。\n2. **拉格朗日中值定理**：$f(b)-f(a)=f'(\\xi)(b-a)$，$\\xi\\in(a,b)$，把函数值之差压成\"某点导数 $\\times$ 增量\"。\n3. **夹逼定中值点**：$b_{n-1}<\\xi_n<b_n$ 且 $b_n\\to 1$，故 $\\xi_n\\to 1$。这一步是中值定理法合法的关键。\n4. **泰勒/等价无穷小**：$e^{x}-1\\sim x$，$(1+x)^{\\alpha}-1\\sim \\alpha x$。\n\n## 🚨 【核心痛点与破局思路】\n\n**痛点**：两端都是\"两个几乎相等的数的函数值之差\"，直接做商看不出阶；硬展开 $b_n^{e}$ 又无从下手（指数是无理数 $e$）。\n\n**破局点**：注意 $b_n-b_{n-1}=a_n\\to 0$，所以两个差都是\"同一个自变量增量 $a_n$ 乘上各自的导数\"。导数在 $x=1$ 处都等于 $e$，比值自然趋于 $1$。**本质：比较增量 = 比较导数。**\n\n## 🚀 【解法一：拉格朗日中值定理】\n\n### 第一步：分子用中值定理\n\n取 $f(x)=e^{x}$，在 $[b_{n-1},b_n]$ 上连续、在 $(b_{n-1},b_n)$ 内可导。存在 $\\xi_n\\in(b_{n-1},b_n)$ 使\n\n$$\ne^{b_n}-e^{b_{n-1}}=e^{\\xi_n}\\left(b_n-b_{n-1}\\right)=e^{\\xi_n}a_n\n$$\n\n### 第二步：分母用中值定理\n\n取 $g(x)=x^{e}$（在 $x>0$ 上光滑，$b_{n-1}>0$ 满足）。存在 $\\eta_n\\in(b_{n-1},b_n)$ 使\n\n$$\nb_n^{e}-b_{n-1}^{e}=e\\,\\eta_n^{e-1}\\left(b_n-b_{n-1}\\right)=e\\,\\eta_n^{e-1}a_n\n$$\n\n### 第三步：作商并夹逼\n\n$$\n\\frac{e^{b_n}-e^{b_{n-1}}}{b_n^{e}-b_{n-1}^{e}}=\\frac{e^{\\xi_n}a_n}{e\\,\\eta_n^{e-1}a_n}=\\frac{e^{\\xi_n}}{e\\,\\eta_n^{e-1}}\n$$\n\n由于 $b_{n-1}<\\xi_n<b_n$、$b_{n-1}<\\eta_n<b_n$，而 $b_{n-1}\\to 1$、$b_n\\to 1$，由夹逼定理\n\n$$\n\\xi_n\\to 1,\\qquad \\eta_n\\to 1\n$$\n\n于是\n\n$$\n\\lim_{n\\to\\infty}\\frac{e^{\\xi_n}}{e\\,\\eta_n^{e-1}}=\\frac{e^{1}}{e\\cdot 1^{e-1}}=\\frac{e}{e}=1\n$$\n\n比值极限为 $1$，两者为等价无穷小，选 A。\n\n## 🔥 【解法二：提公因式 + 等价无穷小】\n\n### 第一步：分子\n\n$$\ne^{b_n}-e^{b_{n-1}}=e^{b_{n-1}}\\left(e^{a_n}-1\\right)\n$$\n\n$a_n\\to 0$，用 $e^{x}-1\\sim x$：\n\n$$\ne^{b_{n-1}}\\left(e^{a_n}-1\\right)\\sim e^{b_{n-1}}a_n\\sim e\\,a_n\n$$\n\n### 第二步：分母\n\n$$\nb_n^{e}-b_{n-1}^{e}=b_{n-1}^{e}\\left[\\left(1+\\frac{a_n}{b_{n-1}}\\right)^{e}-1\\right]\n$$\n\n因 $\\frac{a_n}{b_{n-1}}\\to 0$（$a_n\\to 0$、$b_{n-1}\\to 1$），用 $(1+x)^{\\alpha}-1\\sim \\alpha x$：\n\n$$\nb_{n-1}^{e}\\left[\\left(1+\\frac{a_n}{b_{n-1}}\\right)^{e}-1\\right]\\sim b_{n-1}^{e}\\cdot e\\cdot\\frac{a_n}{b_{n-1}}=e\\,b_{n-1}^{e-1}a_n\\sim e\\,a_n\n$$\n\n### 第三步：结论\n\n分子、分母同阶于 $e\\,a_n$，比值趋于 $1$，为等价无穷小，选 A。\n\n## 🧠 【本质洞察（一句话记住这道题）】\n\n两边的增量都等于\n\n$$\nf'(1)\\cdot a_n+o(a_n)\n$$\n\n而\n\n$$\n\\left(e^{x}\\right)'_{x=1}=e,\\qquad \\left(x^{e}\\right)'_{x=1}=e\\cdot 1^{e-1}=e\n$$\n\n导数相同，故增量等价。**凡是\"同一区间、同一增量\"的两个函数值之差，其阶数比只取决于两端导数之比。** 这也解释了为什么底数 $e$ 出现两次纯属巧合，换成 $e^{x}$ 与 $x^{3}$ 就不再等价（比值会趋于 $\\frac{e}{3}$）。\n\n## ⚠️ 【避坑指南与复盘】\n\n1. **中值点必须写出区间**。只写\"存在 $\\xi_n$ 使……\"而不交代 $\\xi_n\\in(b_{n-1},b_n)$，就无法用夹逼得到 $\\xi_n\\to 1$，这一步是本题的评分点。\n2. **$e$ 的双重身份容易混**：$b_n^{e}$ 中的 $e$ 是**常数底数指数**（约 $2.718$），$e^{b_n}$ 中的 $e$ 是**底数**。做分母时把它当普通常数 $\\alpha=e$ 处理，不要当成自变量。\n3. **\"等价\"要真的算到 $1$**。同阶只需要比值趋于非零常数；本题比值恰为 $1$，才是\"等价\"。考场若时间紧，算出 $\\frac{e}{e}=1$ 就够，但别把\"同阶\"当\"等价\"直接蒙 A。\n4. **适用条件别忽略**：$g(x)=x^{e}$ 只在 $x>0$ 上可导。本题 $b_{n-1}=b_n-a_n$ 是否恒正？因 $b_n$ 递增趋向 $1$ 且 $a_n>0$，$b_{n-1}>0$ 成立，但要意识到这是必要条件而非自动成立。\n5. **两种方法选哪个**：中值定理法优雅但需夹逼说明；提公因式法更机械、更不容易丢步骤。考场上推荐解法二，检查时用解法一验证阶数。\n\n## 🌟 【考场实战口诀】\n\n> 数列增量求比值，中值定理最无敌；端点夹逼定导值，系数一比即等价。\n",
+          "tags": [
+            "考研数学",
+            "高数",
+            "错题",
+            "极限",
+            "数列",
+            "中值定理",
+            "等价无穷小"
+          ],
+          "sourcePath": "06-Resources/学习/考研/考研数学/错题本/原档案/高数/高数错题-数列增量比较与拉格朗日中值定理（等价无穷小判定）.md",
+          "isPastExam": false
+        },
+        {
+          "id": "06-Resources/学习/考研/考研数学/错题本/原档案/线代/线代错题-由向量空间交界定β为零并判定AX=b与A转置X=b的解.md",
+          "date": "2026-12-08",
+          "titleMarkdown": "📝 考研数学错题整理：由向量空间交集定零向量与方程组解的判定",
+          "title": "📝 考研数学错题整理：由向量空间交集定零向量与方程组解的判定",
+          "subject": "线代",
+          "chapter": "向量与方程组",
+          "topic": "",
+          "methods": [],
+          "question": "",
+          "keyPoints": [],
+          "pitfalls": [],
+          "answer": "",
+          "content": "\n# 📝 考研数学错题整理：由向量空间交集定零向量与方程组解的判定\n\n## 📌 【原题呈现】\n\n设 $n$（$n>3$）维列向量组 $\\alpha_1,\\alpha_2,\\alpha_3$ 线性无关，$n$ 维列向量 $\\beta$ 可由 $\\alpha_1,\\alpha_2,\\alpha_3$ 中的任何两个向量线性表示。记\n\n$$\nA=\\left(\\beta+\\alpha_1,\\ \\beta+\\alpha_2,\\ \\beta+\\alpha_3\\right)\n$$\n\n则下列命题中正确的个数为（　）\n\n① $\\beta$ 是齐次线性方程组 $AX=\\mathbf{0}$ 的解；\n\n② 非齐次线性方程组 $A^{T}X=b$ 有唯一解；\n\n③ 非齐次线性方程组 $AX=b$ 有唯一解；\n\n④ 非齐次线性方程组 $A^{T}X=b$ 有无穷多解。\n\nA. $0$　　B. $1$　　C. $2$　　D. $3$\n\n正确答案：C（①与④正确）\n\n## 🚨 【核心破局：先证 $\\beta=\\mathbf{0}$】\n\n### 视角一：子空间交集（几何直觉）\n\n三个 $\\alpha_i$ 张成一个三维子空间；其中任意两个张成一个过原点的二维平面，例如\n\n$$\nW_{12}=\\operatorname{span}\\{\\alpha_1,\\alpha_2\\},\\qquad W_{23}=\\operatorname{span}\\{\\alpha_2,\\alpha_3\\},\\qquad W_{13}=\\operatorname{span}\\{\\alpha_1,\\alpha_3\\}\n$$\n\n\"$\\beta$ 可由任何两个线性表示\"翻译成数学语言就是\n\n$$\n\\beta\\in W_{12}\\cap W_{23}\\cap W_{13}\n$$\n\n三维空间中两个二维平面一般交于一条直线，而三条过原点、两两不重合的平面其公共部分只剩原点。故 $\\beta=\\mathbf{0}$。\n\n**一句话记住**：任意两个能表示 $\\Longrightarrow$ 落在三平面之交 $\\Longrightarrow$ 只能是零向量。\n\n### 视角二：代数推导（用线性无关卡系数）\n\n$\\beta$ 可由 $\\{\\alpha_1,\\alpha_2\\}$ 与 $\\{\\alpha_2,\\alpha_3\\}$ 表示，设\n\n$$\n\\beta=a_1\\alpha_1+a_2\\alpha_2,\\qquad \\beta=c_2\\alpha_2+c_3\\alpha_3\n$$\n\n两式相减：\n\n$$\na_1\\alpha_1+\\left(a_2-c_2\\right)\\alpha_2-c_3\\alpha_3=\\mathbf{0}\n$$\n\n由 $\\alpha_1,\\alpha_2,\\alpha_3$ 线性无关，三个系数全为 $0$：\n\n$$\na_1=0,\\qquad a_2=c_2,\\qquad c_3=0\n$$\n\n于是 $\\beta=a_2\\alpha_2$，即 $\\beta$ 只能落在 $\\operatorname{span}\\{\\alpha_2\\}$ 上。\n\n再用第三组表示：$\\beta$ 可由 $\\{\\alpha_1,\\alpha_3\\}$ 表示，设 $\\beta=d_1\\alpha_1+d_3\\alpha_3$，代入 $\\beta=a_2\\alpha_2$：\n\n$$\na_2\\alpha_2-d_1\\alpha_1-d_3\\alpha_3=\\mathbf{0}\n$$\n\n再次由线性无关得\n\n$$\na_2=0,\\qquad d_1=0,\\qquad d_3=0\n$$\n\n故\n\n$$\n\\beta=\\mathbf{0}\n$$\n\n（原解析写\"$\\beta$ 同时落在 $\\alpha_2$ 与 $\\alpha_3$ 上、而二者无关故为零\"，结论对，但中间少了一步\"再用第三组表示\"，考试写全更安全。）\n\n## 🚀 【逐项判定】\n\n由 $\\beta=\\mathbf{0}$ 得\n\n$$\nA=\\left(\\mathbf{0}+\\alpha_1,\\ \\mathbf{0}+\\alpha_2,\\ \\mathbf{0}+\\alpha_3\\right)=\\left(\\alpha_1,\\alpha_2,\\alpha_3\\right)\n$$\n\n$A$ 是 $n\\times 3$ 矩阵，且列满秩：\n\n$$\nr(A)=3,\\qquad n>3\n$$\n\n### ✅ 命题 ①：正确\n\n齐次方程组 $AX=\\mathbf{0}$ 恒有零解 $X=\\mathbf{0}$（$A\\mathbf{0}=\\mathbf{0}$ 无条件成立）；而本题已证 $\\beta=\\mathbf{0}$，即 $\\beta$ 就是那个零向量。\n\n**严谨性备注**：$\\beta$ 是 $n$ 维列向量，而 $AX=\\mathbf{0}$ 的未知量是 $3$ 维列向量，两者类型严格来说不同。本题按命题意图考察的是\"零向量是齐次方程组的解\"这一事实；答题时记住结论即可，但心里要清楚这处笔误，别被绕住。\n\n### ❌ 命题 ②：错误\n\n$A^{T}$ 是 $3\\times n$ 矩阵，$r\\!\\left(A^{T}\\right)=3$，即**行满秩**（$3$ 个方程、$n$ 个未知数）。\n\n行满秩 $\\Longrightarrow$ 对任意 $b$ 都有解（因为\n\n$$\nr\\!\\left(A^{T}\\right)=r\\!\\left(A^{T}\\mid b\\right)=3\n$$\n\n）；且自由变量个数\n\n$$\nn-r\\!\\left(A^{T}\\right)=n-3>0\n$$\n\n故一旦有解必然无穷多解，**不可能唯一**。\n\n### ❌ 命题 ③：错误\n\n$A$ 是 $n\\times 3$ 矩阵，$AX=b$ 的含义是用 $3$ 个 $n$ 维列向量去表示 $n$ 维向量 $b$。$A$ 的列空间只有三维：\n\n$$\n\\operatorname{Col}(A)=\\operatorname{span}\\{\\alpha_1,\\alpha_2,\\alpha_3\\}\\subsetneq \\mathbb{R}^{n}\n$$\n\n因此\n\n$$\nAX=b \\text{ 有解}\\iff b\\in\\operatorname{Col}(A)\n$$\n\n对一般的 $b$ 直接无解；即使 $b$ 恰好在列空间内，因列满秩才有唯一解。所以\"有唯一解\"这一断言不成立。\n\n**关键认知**：$r(A)=3$ 只能保证\"有解时解唯一\"，绝不是\"一定有解\"。\n\n### ✅ 命题 ④：正确\n\n同②，$A^{T}X=b$ 是\"方程数 $3$ 小于未知数 $n$\"的方程组，且系数矩阵行满秩：\n\n$$\nr\\!\\left(A^{T}\\right)=r\\!\\left(A^{T}\\mid b\\right)=3\n$$\n\n$\\Longrightarrow$ 对任意 $b$ 必有解；未知数个数大于秩 $\\Longrightarrow$ 存在自由变量 $\\Longrightarrow$ 无穷多解。\n\n### 计数\n\n① ✅　② ❌　③ ❌　④ ✅，正确个数为 $2$，选 C。\n\n## 🧠 【一张表记住\"矮胖\"与\"高瘦\"】\n\n| 形状 | 矩阵 | 秩条件 | $MX=b$ 的解 |\n| --- | --- | --- | --- |\n| 高瘦 | $A$（$n\\times 3$，$n>3$） | 列满秩 $r=3$ | 不一定有解（$b$ 须落在列空间）；有解则唯一 |\n| 矮胖 | $A^{T}$（$3\\times n$，$n>3$） | 行满秩 $r=3$ | 对任意 $b$ 必有解；且无穷多解 |\n\n**口诀记忆**：**列满秩管唯一，行满秩管存在。**\n\n## ⚠️ 【避坑指南与复盘】\n\n1. **$r(A)=$ 列数 $\\ne$ 有解**。很多同学看到 $r(A)=3$ 就写\"唯一解\"，这是本题最大的坑：唯一解必须以\"有解\"为前提。列数等于秩只说明列向量组无关，说明解集\"至多一个\"。\n2. **\"可由任意两个表示\"是子空间交集的语言**。看到这种条件，立刻在草稿上画三个平面，交于原点 $\\Longrightarrow$ 零向量，比硬算系数快得多。\n3. **行满秩必无穷多解**。$3\\times n$ 且 $r=3$：方程个数限制不了 $n$ 个未知数，$n-3$ 个自由变量跑不掉。这也是②与④互斥、只需判④的原因。\n4. **辨析 $\\beta$ 的两处身份**。$\\beta$ 是原题给定的 $n$ 维列向量，出现在矩阵 $A$ 的构造里；而 $X$ 是方程组的未知量。①的表述把两者混用，属于题目本身的笔误，理解其意图即可。\n5. **别忘 $n>3$**。这个条件只用来保证自由变量个数 $n-3>0$；若 $n=3$ 则 $A$ 为方阵且可逆，$A^{T}X=b$ 变成唯一解，全局结论翻转。\n\n## 🌟 【考场实战口诀】\n\n> 任意两个可表示，子空间交集定为零；\n> 列满秩只保唯一，无解照样是空集；\n> 行满秩必有无穷，自由变量跑不掉。\n",
+          "tags": [
+            "考研数学",
+            "线代",
+            "错题",
+            "向量空间",
+            "线性方程组",
+            "秩"
+          ],
+          "sourcePath": "06-Resources/学习/考研/考研数学/错题本/原档案/线代/线代错题-由向量空间交界定β为零并判定AX=b与A转置X=b的解.md",
+          "isPastExam": false
+        }
+      ]
+    },
     {
       "date": "2026-12-06",
       "count": 7,
